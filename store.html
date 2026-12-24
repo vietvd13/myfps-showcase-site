@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Bộ nộp store MyFPS</title>
+<link rel="icon" href="brand/app-icon.png?v=1798109854">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="site.css?v=1798109854">
+<style>
+/* Layout: bộ tài liệu nộp store — mỗi store một khối: dải ảnh cuộn ngang, rồi các trường chữ có bộ đếm ký tự và nút sao chép. */
+:root { padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+.s-hero { padding-block: 64px 32px; display: grid; gap: 14px; }
+.s-hero h1 { margin: 0; font-size: clamp(32px, 4.5vw, 48px); line-height: 1.1; font-weight: 800; letter-spacing: -.025em; }
+.s-hero p { margin: 0; font-size: 17px; line-height: 26px; color: var(--text-2); max-width: 62ch; }
+.s-nav { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 60px); z-index: 40; background: rgba(236, 238, 242, .92); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid rgba(17, 24, 39, .06); }
+.s-nav .container { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; padding-block: 10px; }
+.s-nav .container::-webkit-scrollbar { display: none; }
+.s-nav a { flex: none; height: 34px; display: inline-flex; align-items: center; gap: 8px; padding: 0 14px; border-radius: 999px; background: var(--surface); color: var(--text-2); text-decoration: none; font-size: 13.5px; box-shadow: inset 0 0 0 1px var(--border); }
+.s-nav a[aria-current="true"] { background: var(--primary-soft); color: var(--primary-text); font-weight: 600; box-shadow: inset 0 0 0 1px var(--primary); }
+.s-nav svg { width: 15px; height: 15px; }
+
+.store { padding-top: 64px; scroll-margin-top: 120px; }
+.store-head { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-bottom: 8px; }
+.store-badge { width: 48px; height: 48px; border-radius: 12px; display: grid; place-items: center; color: #fff; flex: none; }
+.store-badge svg { width: 26px; height: 26px; }
+.store-badge.ios { background: linear-gradient(160deg, #1E9BF0, #0A66E4); }
+.store-badge.play { background: var(--ink); }
+.store-head h2 { margin: 0; font-size: 28px; line-height: 34px; font-weight: 800; letter-spacing: -.02em; }
+.store-head p { margin: 2px 0 0; font-size: 14px; color: var(--text-3); }
+.sub-title { margin: 32px 0 12px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 6px 16px; }
+.sub-title h3 { margin: 0; font-size: 17px; font-weight: 700; }
+.sub-title span { font-size: 13px; color: var(--text-3); }
+
+.gallery { display: flex; gap: 16px; overflow-x: auto; padding: 4px 4px 16px; margin-inline: -4px; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; }
+.gallery a { flex: none; width: 200px; scroll-snap-align: start; display: grid; gap: 8px; text-decoration: none; color: var(--text-2); font-size: 12.5px; }
+.gallery img { display: block; width: 100%; height: auto; border-radius: var(--r-md); box-shadow: var(--shadow-2); transition: transform .2s var(--ease-out), box-shadow .2s var(--ease-out); }
+.gallery a:hover img { transform: translateY(-3px); box-shadow: var(--shadow-3); }
+.gallery .dl { display: flex; justify-content: space-between; gap: 8px; }
+.gallery .dl b { color: var(--text); font-weight: 600; }
+.gallery .dl span { color: var(--primary-text); font-weight: 600; }
+.wide { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+.asset { background: var(--surface); border-radius: var(--r-lg); box-shadow: var(--shadow-1); padding: 14px; display: grid; gap: 10px; text-decoration: none; color: var(--text); min-width: 0; }
+.asset img { display: block; width: 100%; height: auto; border-radius: var(--r-sm); }
+.asset .dl { display: flex; justify-content: space-between; gap: 8px; font-size: 13px; }
+.asset .dl span { color: var(--primary-text); font-weight: 600; }
+.asset.icon img { width: 96px; border-radius: 22px; box-shadow: var(--shadow-2); }
+
+.fields { display: grid; gap: 12px; }
+.field { background: var(--surface); border-radius: var(--r-lg); box-shadow: var(--shadow-1); overflow: hidden; }
+.field-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; padding: 14px 18px 0; }
+.field-head b { font-size: 14px; }
+.field-head .right { display: flex; align-items: center; gap: 10px; }
+.count { font-family: var(--mono); font-size: 12px; color: var(--success); font-variant-numeric: tabular-nums; }
+.count.over { color: var(--danger); }
+.copy { height: 32px; padding: 0 12px; border-radius: var(--r-sm); border: 0; background: var(--surface-muted); font-size: 13px; font-weight: 600; color: var(--text-2); cursor: pointer; }
+.copy:hover { color: var(--primary-text); background: var(--primary-soft); }
+.field-body { padding: 10px 18px 16px; font-size: 15px; line-height: 23px; color: var(--text); white-space: pre-wrap; overflow-wrap: anywhere; }
+.field-body.long { max-height: 260px; overflow-y: auto; }
+.field-body.kw { font-family: var(--mono); font-size: 13.5px; line-height: 21px; }
+
+.meta-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
+.meta-item { background: var(--surface); border-radius: var(--r-lg); box-shadow: var(--shadow-1); padding: 14px 18px; display: grid; gap: 2px; }
+.meta-item span { font-size: 12.5px; color: var(--text-3); }
+.meta-item b { font-size: 15px; }
+
+.checklist { background: var(--surface); border-radius: var(--r-lg); box-shadow: var(--shadow-1); padding: 6px 20px; }
+.check { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 12px; padding: 14px 0; border-top: 1px solid var(--divider); }
+.check:first-child { border-top: 0; }
+.check i { width: 22px; height: 22px; border-radius: 50%; border: 2px solid var(--primary); margin-top: 1px; }
+.check b { display: block; font-size: 15px; line-height: 22px; }
+.check p { margin: 2px 0 0; color: var(--text-2); font-size: 14px; line-height: 21px; }
+
+.toast { position: fixed; left: 50%; bottom: max(24px, env(safe-area-inset-bottom, 0px)); translate: -50% 0; z-index: 80; background: var(--ink); color: #fff; font-size: 14px; padding: 10px 16px; border-radius: 999px; box-shadow: var(--shadow-4); opacity: 0; pointer-events: none; transition: opacity .2s var(--ease-out), translate .2s var(--ease-out); max-width: calc(100vw - 32px); overflow-wrap: anywhere; }
+.toast.show { opacity: 1; translate: -50% -6px; }
+
+@media (max-width: 720px) {
+  .s-nav { top: calc(env(safe-area-inset-top, 0px) + 56px); }
+  .s-hero { padding-block: 40px 24px; }
+  .s-hero p { font-size: 15.5px; line-height: 24px; }
+  .store { padding-top: 48px; }
+  .store-head h2 { font-size: 24px; line-height: 30px; }
+  .wide { grid-template-columns: minmax(0, 1fr); }
+  .gallery { margin-right: calc(-1 * var(--gutter-r)); padding-right: var(--gutter-r); }
+  .gallery a { width: 150px; }
+  .field-head, .field-body { padding-left: 16px; padding-right: 16px; }
+  .field-body { font-size: 14.5px; line-height: 22px; }
+}
+</style>
+</head>
+<body>
+
+<header class="topnav">
+  <div class="container topnav-in">
+    <a class="logo" href="./"><img src="brand/app-icon.png?v=1798109854" alt="" width="30" height="30"><span>MyFPS</span></a>
+    <nav class="tabs" aria-label="Trang">
+      <a href="./">Màn hình</a>
+      <a href="design.html">Thiết kế</a>
+      <a href="tokens.html">Design token</a>
+      <a href="store.html" aria-current="page">Store</a>
+    </nav>
+    <span class="spacer"></span>
+    <img class="org" src="brand/logo.png?v=1798109854" alt="FPT Polyschool" width="67" height="26">
+  </div>
+</header>
+
+<section class="container s-hero">
+  <h1>Bộ nộp store</h1>
+  <p>Ảnh và nội dung để đăng MyFPS lên App Store và Google Play, đúng kích thước và giới hạn ký tự của từng store. Bấm vào ảnh để mở bản đầy đủ, bấm “Sao chép” để lấy nội dung.</p>
+</section>
+
+<nav class="s-nav" aria-label="Store">
+  <div class="container" id="s-nav">
+    <a href="#app-store" data-key="app-store">App Store</a>
+    <a href="#google-play" data-key="google-play">Google Play</a>
+    <a href="#chung" data-key="chung">Thông tin chung</a>
+    <a href="#truoc-khi-nop" data-key="truoc-khi-nop">Trước khi nộp</a>
+  </div>
+</nav>
+
+<main class="container">
+  <section class="store" id="app-store" aria-labelledby="h-ios">
+    <div class="store-head">
+      <span class="store-badge ios" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.4 12.6c0-2.3 1.9-3.4 2-3.5-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.1-2.8.9-3.5.9-.7 0-1.8-.8-3-.8-1.6 0-3 .9-3.8 2.3-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.7 2.4 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7c1.3 0 2.1-1.1 2.8-2.3.9-1.3 1.3-2.5 1.3-2.6 0 0-2.5-1-2.5-3.8zM14.1 5.8c.6-.8 1.1-1.8.9-2.8-.9 0-2 .6-2.6 1.4-.6.7-1.1 1.7-1 2.7 1 .1 2-.5 2.7-1.3z"/></svg></span>
+      <div><h2 id="h-ios">App Store</h2><p>iPhone · Danh mục Giáo dục</p></div>
+    </div>
+    <div class="sub-title"><h3>Ảnh chụp màn hình</h3><span>iPhone 6,9 inch · 1320 × 2868 px · PNG</span></div>
+    <div class="gallery" id="g-ios"></div>
+    <div class="sub-title"><h3>Nội dung</h3><span>Bộ đếm theo giới hạn của App Store Connect</span></div>
+    <div class="fields" id="f-ios"></div>
+  </section>
+
+  <section class="store" id="google-play" aria-labelledby="h-play">
+    <div class="store-head">
+      <span class="store-badge play" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="#34A853" d="M3.6 2.3 13.4 12l-9.8 9.7c-.4-.2-.6-.6-.6-1.1V3.4c0-.5.2-.9.6-1.1z"/><path fill="#FBBC04" d="m17 8.4-3.6 3.6L17 15.6l4.1-2.3c.9-.5.9-1.9 0-2.4z"/><path fill="#4285F4" d="M3.6 2.3c.3-.2.8-.2 1.2 0L17 8.4 13.4 12z"/><path fill="#EA4335" d="M13.4 12 17 15.6 4.8 21.7c-.4.2-.9.2-1.2 0z"/></svg></span>
+      <div><h2 id="h-play">Google Play</h2><p>Điện thoại Android · Danh mục Giáo dục</p></div>
+    </div>
+    <div class="sub-title"><h3>Ảnh chụp màn hình</h3><span>Điện thoại · 1080 × 1920 px (9:16) · PNG</span></div>
+    <div class="gallery" id="g-play"></div>
+    <div class="sub-title"><h3>Biểu tượng</h3><span>Bắt buộc khi đăng trên Google Play</span></div>
+    <div class="wide">
+      <a class="asset icon" href="store/play/icon-512.png?v=1798109854" target="_blank" rel="noopener"><img src="store/play/icon-512.png?v=1798109854" alt="Biểu tượng MyFPS" width="512" height="512"><span class="dl"><b>Biểu tượng · 512 × 512 px</b><span>Mở</span></span></a>
+    </div>
+    <div class="sub-title"><h3>Nội dung</h3><span>Bộ đếm theo giới hạn của Google Play Console</span></div>
+    <div class="fields" id="f-play"></div>
+  </section>
+
+  <section class="store" id="chung" aria-labelledby="h-chung">
+    <div class="store-head"><div><h2 id="h-chung">Thông tin chung</h2><p>Dùng cho cả hai store</p></div></div>
+    <div class="meta-grid" style="margin-top:16px">
+      <div class="meta-item"><span>Danh mục</span><b>Giáo dục (Education)</b></div>
+      <div class="meta-item"><span>Độ tuổi</span><b>Đối tượng từ 13 tuổi, xếp hạng theo bảng câu hỏi của từng store</b></div>
+      <div class="meta-item"><span>Ngôn ngữ</span><b>Tiếng Việt</b></div>
+      <div class="meta-item"><span>Giá</span><b>Miễn phí, không có mua trong ứng dụng</b></div>
+    </div>
+  </section>
+
+  <section class="store" id="truoc-khi-nop" aria-labelledby="h-nop">
+    <div class="store-head"><div><h2 id="h-nop">Trước khi nộp</h2><p>Những mục store yêu cầu mà trang này chưa có</p></div></div>
+    <div class="checklist" style="margin-top:16px">
+      <div class="check"><i></i><div><b>Tài khoản thử cho bộ phận duyệt</b><p>Ứng dụng yêu cầu đăng nhập, nên Apple và Google cần một tài khoản sinh viên và một tài khoản phụ huynh có dữ liệu mẫu. Tài khoản phụ huynh phải nhận được mã xác thực.</p></div></div>
+      <div class="check"><i></i><div><b>Chụp lại ảnh 1 đến 7</b><p>Các ảnh này là bản minh họa bằng dữ liệu giả. Cần chụp lại trên điện thoại, dùng tài khoản mẫu.</p></div></div>
+      <div class="check"><i></i><div><b>Ảnh nổi bật cho Google Play</b><p>Cần một ảnh 1024 × 500 px, hiện chưa có.</p></div></div>
+      <div class="check"><i></i><div><b>Chính sách quyền riêng tư</b><p>Cần một đường dẫn công khai tới chính sách quyền riêng tư của ứng dụng.</p></div></div>
+      <div class="check"><i></i><div><b>Đường dẫn hỗ trợ</b><p>App Store yêu cầu một trang hỗ trợ (website hoặc trang liên hệ của nhà trường).</p></div></div>
+      <div class="check"><i></i><div><b>Khai báo dữ liệu</b><p>Điền mục App Privacy (App Store) và Data safety (Google Play): ứng dụng hiển thị họ tên, mã sinh viên, email, số điện thoại, CCCD, điểm, điểm danh và học phí của sinh viên, cùng số điện thoại và email của phụ huynh.</p></div></div>
+      <div class="check"><i></i><div><b>Ảnh cho iPad (nếu hỗ trợ iPad)</b><p>Nếu bản iOS cho phép chạy trên iPad, App Store cần thêm ảnh iPad 13 inch.</p></div></div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="container foot-in">
+    <div class="foot-brand"><img src="brand/app-icon.png?v=1798109854" alt="" width="44" height="44"><div><b>MyFPS</b><span>Sinh viên &amp; Phụ huynh FPT Polytechnic School</span></div></div>
+    <nav class="foot-nav" aria-label="Các trang"><a href="./">Màn hình</a><a href="design.html">Thiết kế</a><a href="tokens.html">Design token</a><a href="store.html" aria-current="page">Store</a></nav>
+    <img class="foot-org" src="brand/logo.png?v=1798109854" alt="FPT Polyschool" width="90" height="35">
+  </div>
+  <div class="container foot-note"><p>Ảnh store chỉ dùng các chức năng đã có trong ứng dụng.</p><p>© 2026 FPT Polytechnic School</p></div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="store-copy.js?v=1798109854"></script>
+<script>
+const SHOTS = [
+  ['01', 'Tổng quan'],
+  ['02', 'Lịch học và lịch thi'],
+  ['03', 'Kết quả học tập'],
+  ['04', 'Điểm danh'],
+  ['05', 'Học phí'],
+  ['06', 'Bảng tin'],
+  ['07', 'Hỗ trợ'],
+  ['08', 'Phụ huynh'],
+];
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+for (const store of ['ios', 'play']) {
+  $(`#g-${store}`).innerHTML = SHOTS.map(([id, name], i) => `<a href="store/${store}/${id}.png?v=1798109854" target="_blank" rel="noopener">
+    <img src="store/preview/${store}-${id}.jpg?v=1798109854" alt="Ảnh store ${i + 1}: ${esc(name)}" loading="lazy" width="480" height="${store === 'ios' ? 1043 : 853}">
+    <span class="dl"><b>${i + 1}. ${esc(name)}</b><span>Mở</span></span></a>`).join('');
+  $(`#f-${store}`).innerHTML = STORE_COPY[store].map(([label, max, text], i) => {
+    const n = [...text].length;
+    const cls = text.length > 300 ? 'long' : label === 'Từ khóa' ? 'kw' : '';
+    return `<div class="field">
+      <div class="field-head"><b>${esc(label)}</b><span class="right"><span class="count${n > max ? ' over' : ''}">${n.toLocaleString('vi-VN')}/${max.toLocaleString('vi-VN')}</span><button class="copy" type="button" data-store="${store}" data-i="${i}">Sao chép</button></span></div>
+      <div class="field-body ${cls}">${esc(text)}</div>
+    </div>`;
+  }).join('');
+}
+
+let tt;
+function toast(msg) {
+  const t = $('#toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(tt);
+  tt = setTimeout(() => t.classList.remove('show'), 1800);
+}
+document.addEventListener('click', async (e) => {
+  const b = e.target.closest('.copy');
+  if (!b) return;
+  const [label, , text] = STORE_COPY[b.dataset.store][b.dataset.i];
+  try { await navigator.clipboard.writeText(text); toast(`Đã sao chép “${label}”`); }
+  catch (err) {
+    const body = b.closest('.field').querySelector('.field-body');
+    const r = document.createRange(); r.selectNodeContents(body);
+    const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r);
+    toast('Đã chọn nội dung, hãy sao chép thủ công');
+  }
+});
+
+const links = [...document.querySelectorAll('#s-nav a')];
+const io = new IntersectionObserver((entries) => {
+  entries.forEach((en) => {
+    if (!en.isIntersecting) return;
+    links.forEach((a) => a.setAttribute('aria-current', String(a.dataset.key === en.target.id)));
+  });
+}, { rootMargin: '-30% 0px -60% 0px' });
+document.querySelectorAll('.store').forEach((s) => io.observe(s));
+</script>
+<script src="site.js?v=1798109854"></script>
+</body>
+</html>

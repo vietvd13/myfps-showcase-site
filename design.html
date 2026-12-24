@@ -1,0 +1,656 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Thiết kế MyFPS</title>
+<link rel="icon" href="brand/app-icon.png?v=1798109854">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="site.css?v=1798109854">
+<style>
+/* Layout: thuyết minh thiết kế đọc từ trên xuống như một buổi trình bày — mục tiêu, nguyên tắc, màn hình có chú thích,
+   trạng thái, điều hướng, góp ý người dùng đã xử lý, bảo mật. */
+:root { padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+.d-hero { padding-block: 72px 24px; display: grid; gap: 18px; max-width: 860px; }
+.d-hero h1 { margin: 0; font-size: clamp(34px, 5vw, 54px); line-height: 1.08; font-weight: 800; letter-spacing: -.025em; text-wrap: balance; }
+.d-hero h1 em { font-style: normal; color: var(--primary); }
+.d-hero p { margin: 0; font-size: 18px; line-height: 28px; color: var(--text-2); max-width: 60ch; }
+
+.sec { padding-top: 88px; scroll-margin-top: 80px; }
+.sec-head { display: grid; gap: 8px; max-width: 720px; margin-bottom: 28px; }
+.kicker { font-size: 13px; font-weight: 700; color: var(--primary-text); }
+.sec-head h2 { margin: 0; font-size: clamp(26px, 3.4vw, 34px); line-height: 1.15; font-weight: 800; letter-spacing: -.02em; text-wrap: balance; }
+.sec-head p { margin: 0; color: var(--text-2); font-size: 16px; line-height: 25px; }
+
+/* Mục tiêu */
+.goals { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.goal { background: var(--surface); border-radius: var(--r-xl); box-shadow: var(--shadow-1); overflow: hidden; display: grid; grid-template-rows: 200px auto; }
+.goal-img { background: var(--surface-sunken); position: relative; overflow: hidden; }
+.goal-img img { position: absolute; left: 50%; top: 20px; translate: -50% 0; width: 56%; border-radius: 16px 16px 0 0; box-shadow: var(--shadow-3); }
+.goal-body { padding: 18px 20px 20px; display: grid; gap: 6px; }
+.goal-body b { font-size: 18px; line-height: 24px; }
+.goal-body p { margin: 0; color: var(--text-2); font-size: 14.5px; line-height: 22px; }
+.tap { justify-self: start; display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 600; color: var(--primary-text); background: var(--primary-soft); border-radius: 999px; padding: 3px 10px; }
+
+/* Nguyên tắc */
+.principles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.pr { background: var(--surface); border-radius: var(--r-lg); box-shadow: var(--shadow-1); padding: 22px; display: grid; gap: 10px; align-content: start; }
+.pr-ic { width: 44px; height: 44px; border-radius: var(--r-md); background: var(--primary-soft); color: var(--primary); display: grid; place-items: center; }
+.pr-ic svg { width: 22px; height: 22px; }
+.pr b { font-size: 17px; line-height: 24px; }
+.pr p { margin: 0; color: var(--text-2); font-size: 14.5px; line-height: 22px; }
+
+/* Màn hình có chú thích */
+.walk { display: grid; grid-template-columns: minmax(0, 360px) minmax(0, 1fr); gap: 56px; align-items: center; background: var(--surface); border-radius: var(--r-xxl); box-shadow: var(--shadow-1); padding: 40px; }
+.walk + .walk { margin-top: 20px; }
+.walk.flip { grid-template-columns: minmax(0, 1fr) minmax(0, 360px); }
+.walk.flip .shot { order: 2; }
+.shot { position: relative; justify-self: center; width: 100%; max-width: 340px; }
+.shot { padding: 7px; border-radius: 40px; background: #1F1F22; box-shadow: inset 0 0 0 1.5px #44444C, 0 30px 60px -24px rgba(17, 24, 39, .45); }
+.shot img { display: block; width: 100%; height: auto; border-radius: 33px; background: #fff; }
+.pin { position: absolute; translate: -50% -50%; width: 30px; height: 30px; border-radius: 50%; background: var(--primary); color: #fff; font-size: 14px; font-weight: 700; display: grid; place-items: center; border: 3px solid #fff; box-shadow: 0 4px 12px rgba(234, 88, 12, .45); cursor: pointer; transition: transform .24s var(--ease-emph); }
+.pin::after { content: ""; position: absolute; inset: -3px; border-radius: 50%; border: 2px solid var(--primary); animation: ping 2.4s var(--ease-out) infinite; }
+.pin.on { transform: scale(1.25); }
+@keyframes ping { 0% { transform: scale(1); opacity: .7; } 70%, 100% { transform: scale(2); opacity: 0; } }
+.walk-copy { display: grid; gap: 18px; min-width: 0; }
+.walk-copy h3 { margin: 0; font-size: 24px; line-height: 30px; font-weight: 800; letter-spacing: -.015em; }
+.walk-copy > p { margin: 0; color: var(--text-2); font-size: 15.5px; line-height: 24px; }
+.notes { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.notes li { display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 12px; padding: 10px 12px; margin: 0 -12px; border-radius: var(--r-md); cursor: default; transition: background .24s var(--ease-out); }
+.notes li.on { background: var(--primary-soft); }
+.notes li > span { width: 26px; height: 26px; border-radius: 50%; background: var(--primary-muted); color: var(--primary-text); font-size: 13px; font-weight: 700; display: grid; place-items: center; }
+.notes li b { display: block; font-size: 15px; line-height: 22px; }
+.notes li p { margin: 2px 0 0; color: var(--text-2); font-size: 14px; line-height: 21px; }
+
+/* Trạng thái */
+.states { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.state { display: grid; gap: 12px; }
+.state img { display: block; width: 100%; height: auto; border-radius: 22px; box-shadow: var(--shadow-2); }
+.state b { font-size: 16px; }
+.state p { margin: 2px 0 0; color: var(--text-2); font-size: 14px; line-height: 21px; }
+
+/* Điều hướng */
+.levels { background: var(--surface); border-radius: var(--r-xl); box-shadow: var(--shadow-1); overflow: hidden; }
+.lv { display: grid; grid-template-columns: 200px minmax(0, 1fr) minmax(0, 1.1fr); gap: 16px 28px; padding: 20px 24px; border-top: 1px solid var(--divider); align-items: start; }
+.lv:first-child { border-top: 0; }
+.lv-name { display: flex; align-items: center; gap: 12px; }
+.lv-name span { width: 34px; height: 34px; border-radius: 10px; background: var(--primary-soft); color: var(--primary-text); font-weight: 800; display: grid; place-items: center; flex: none; }
+.lv-name b { font-size: 16px; }
+.lv p { margin: 0; color: var(--text-2); font-size: 14.5px; line-height: 22px; }
+.lv .ex { color: var(--text-3); font-size: 14px; }
+
+/* Góp ý người dùng */
+.uat { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 32px; align-items: start; }
+.uat-big { background: linear-gradient(150deg, #FB923C, #F97316 50%, #EA580C); color: #fff; border-radius: var(--r-xxl); padding: 36px; display: grid; gap: 10px; box-shadow: 0 30px 60px -30px rgba(234, 88, 12, .6); }
+.uat-big b { font-size: 72px; line-height: 1; font-weight: 800; letter-spacing: -.03em; }
+.uat-big span { font-size: 18px; line-height: 26px; font-weight: 600; }
+.uat-big p { margin: 6px 0 0; font-size: 14.5px; line-height: 22px; color: rgba(255, 255, 255, .9); }
+.fixes { display: grid; gap: 10px; }
+.fix { background: var(--surface); border-radius: var(--r-lg); box-shadow: var(--shadow-1); padding: 16px 18px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; }
+.fix .q { font-size: 14px; color: var(--text-3); line-height: 21px; }
+.fix .a { font-size: 15px; line-height: 22px; font-weight: 600; display: flex; gap: 10px; }
+.fix .a::before { content: ""; flex: none; width: 18px; height: 18px; margin-top: 2px; border-radius: 50%; background: var(--success) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 10.5 3.2 3L15 7'/%3E%3C/svg%3E") center / 12px no-repeat; }
+
+/* Bảo mật */
+.secure { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+
+.end { margin-top: 88px; background: var(--ink); color: #fff; border-radius: var(--r-xxl); padding: 48px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px; align-items: center; overflow: hidden; position: relative; }
+.end::before { content: ""; position: absolute; width: 420px; height: 420px; right: -120px; top: -180px; border-radius: 50%; background: radial-gradient(circle, rgba(249, 115, 22, .55), transparent 70%); }
+.end h2 { margin: 0; font-size: clamp(24px, 3vw, 32px); line-height: 1.2; font-weight: 800; letter-spacing: -.02em; position: relative; }
+.end p { margin: 8px 0 0; color: rgba(255, 255, 255, .75); font-size: 15.5px; line-height: 24px; position: relative; }
+.end .actions { display: flex; flex-wrap: wrap; gap: 10px; position: relative; }
+.end .btn-ghost { background: rgba(255, 255, 255, .1); color: #fff; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .25); }
+
+@media (max-width: 1023px) {
+  .goals, .principles, .secure { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .walk, .walk.flip { grid-template-columns: minmax(0, 1fr); gap: 32px; padding: 32px; }
+  .walk.flip .shot { order: 0; }
+  .uat { grid-template-columns: minmax(0, 1fr); }
+  .lv { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+}
+@media (max-width: 720px) {
+  .d-hero { padding-block: 40px 8px; }
+  .d-hero p { font-size: 16px; line-height: 25px; }
+  .sec { padding-top: 64px; }
+  .goals, .principles, .secure { grid-template-columns: minmax(0, 1fr); }
+  .goal { grid-template-rows: 170px auto; }
+  .walk, .walk.flip { padding: 22px 18px; border-radius: var(--r-xl); }
+  .shot { max-width: 300px; }
+  .states { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+  .state img { border-radius: 12px; }
+  .state b { font-size: 13.5px; }
+  .state p { display: none; }
+  .lv { padding: 16px 18px; }
+  .uat-big { padding: 28px; }
+  .uat-big b { font-size: 60px; }
+  .end { grid-template-columns: minmax(0, 1fr); padding: 32px 24px; border-radius: var(--r-xl); }
+  .end .actions .btn { flex: 1; }
+}
+
+/* Mục lục */
+.d-toc { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 60px); z-index: 40; background: rgba(236, 238, 242, .92); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid rgba(17, 24, 39, .06); margin-top: 40px; }
+.d-toc .container { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; padding-block: 10px; }
+.d-toc .container::-webkit-scrollbar { display: none; }
+.d-toc a { flex: none; height: 34px; display: inline-flex; align-items: center; padding: 0 14px; border-radius: 999px; background: var(--surface); color: var(--text-2); text-decoration: none; font-size: 13.5px; box-shadow: inset 0 0 0 1px var(--border); }
+.d-toc a[aria-current="true"] { background: var(--primary-soft); color: var(--primary-text); font-weight: 600; box-shadow: inset 0 0 0 1px var(--primary); }
+.sec { scroll-margin-top: 130px; }
+/* Chọn màn tiêu biểu */
+.walk-tabs { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; margin-bottom: 20px; padding-bottom: 2px; }
+.walk-tabs::-webkit-scrollbar { display: none; }
+.walk-tabs button { flex: none; height: 38px; padding: 0 16px; border-radius: 999px; border: 0; background: var(--surface); color: var(--text-2); font-size: 14px; font-weight: 500; cursor: pointer; box-shadow: inset 0 0 0 1px var(--border); }
+.walk-tabs button[aria-selected="true"] { background: var(--ink); color: #fff; box-shadow: none; }
+.notes li p.why { margin-top: 4px; color: var(--text-3); font-size: 13.5px; }
+.notes li p.why em { font-style: normal; font-weight: 600; color: var(--primary-text); }
+.decisions { border-top: 1px solid var(--divider); padding-top: 16px; display: grid; gap: 8px; }
+.decisions h4 { margin: 0 0 4px; font-size: 13px; font-weight: 700; color: var(--text-3); }
+.decisions details { background: var(--chrome); border-radius: var(--r-md); padding: 12px 14px; }
+.decisions summary { cursor: pointer; font-weight: 600; font-size: 14.5px; line-height: 21px; list-style: none; display: flex; justify-content: space-between; gap: 12px; }
+.decisions summary::-webkit-details-marker { display: none; }
+.decisions summary::after { content: "+"; color: var(--primary); font-weight: 700; font-size: 18px; line-height: 20px; }
+.decisions details[open] summary::after { content: "−"; }
+.decisions details p { margin: 8px 0 0; color: var(--text-2); font-size: 14px; line-height: 22px; }
+/* Hành trình */
+.journeys { display: grid; gap: 20px; }
+.journey { background: var(--surface); border-radius: var(--r-xl); box-shadow: var(--shadow-1); padding: 24px; display: grid; gap: 18px; }
+.j-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 16px; }
+.j-head b { font-size: 18px; line-height: 24px; }
+.j-head span { font-size: 13px; color: var(--text-3); }
+.steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; counter-reset: st; }
+.steps li { position: relative; display: grid; gap: 6px; align-content: start; counter-increment: st; }
+.steps li img { width: 100%; aspect-ratio: 9 / 11; object-fit: cover; object-position: top; border-radius: var(--r-md); box-shadow: 0 0 0 1px var(--border); background: var(--surface-muted); }
+.steps li b { font-size: 15px; line-height: 21px; margin-top: 4px; }
+.steps li b::before { content: "Bước " counter(st) " · "; color: var(--primary-text); }
+.steps li p { margin: 0; color: var(--text-2); font-size: 14px; line-height: 21px; }
+.steps li:not(:last-child)::after { content: ""; position: absolute; right: -16px; top: 32%; width: 12px; height: 12px; border-top: 2px solid var(--border-strong); border-right: 2px solid var(--border-strong); transform: rotate(45deg); }
+.j-why { margin: 0; padding: 12px 14px; border-radius: var(--r-md); background: var(--primary-soft); color: var(--text-2); font-size: 14px; line-height: 22px; }
+.j-why b { color: var(--primary-text); }
+/* Giải phẫu */
+.anatomy { background: var(--surface); border-radius: var(--r-xl); box-shadow: var(--shadow-1); padding: 32px; display: grid; gap: 28px; }
+.ana-crop { position: relative; max-width: 760px; width: 100%; margin: 0 auto; }
+.ana-img { display: block; width: 100%; height: auto; border-radius: var(--r-md); box-shadow: 0 0 0 1px var(--border), var(--shadow-2); }
+.ana-pin { position: absolute; translate: -50% -50%; width: 26px; height: 26px; border-radius: 50%; background: var(--primary); color: #fff; font-size: 13px; font-weight: 700; display: grid; place-items: center; border: 2px solid #fff; box-shadow: 0 3px 10px rgba(234, 88, 12, .4); }
+.ana-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 28px; }
+.ana-list li { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 10px; }
+.ana-list li > span { width: 24px; height: 24px; border-radius: 50%; background: var(--primary-muted); color: var(--primary-text); font-size: 12px; font-weight: 700; display: grid; place-items: center; }
+.ana-list b { font-size: 14.5px; line-height: 21px; }
+.ana-list p { margin: 2px 0 0; color: var(--text-2); font-size: 13.5px; line-height: 20px; }
+/* Ngôn từ */
+.words { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.word { background: var(--surface); border-radius: var(--r-lg); box-shadow: var(--shadow-1); padding: 20px; display: grid; gap: 8px; align-content: start; }
+.w-when { font-size: 12.5px; font-weight: 600; color: var(--text-3); }
+.word > b { font-size: 16px; line-height: 22px; }
+.word > p { margin: 0; color: var(--text); font-size: 14.5px; line-height: 22px; padding: 10px 12px; background: var(--chrome); border-radius: var(--r-sm); }
+.w-why { font-size: 13.5px; line-height: 20px; color: var(--text-2); }
+/* Tiếp cận */
+.a11y { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.a11y-card { background: var(--surface); border-radius: var(--r-lg); box-shadow: var(--shadow-1); padding: 20px; display: grid; gap: 4px; align-content: start; }
+.a11y-card b { font-size: 26px; line-height: 32px; font-weight: 800; letter-spacing: -.02em; color: var(--primary-text); }
+.a11y-card span { font-size: 14.5px; font-weight: 600; }
+.a11y-card p { margin: 4px 0 0; color: var(--text-2); font-size: 13.5px; line-height: 20px; }
+@media (max-width: 1023px) {
+  .words { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .a11y { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 720px) {
+  .d-toc { top: calc(env(safe-area-inset-top, 0px) + 56px); margin-top: 24px; }
+  .sec { scroll-margin-top: 120px; }
+  .journey { padding: 18px 16px; border-radius: var(--r-lg); }
+  .steps { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+  .steps li:not(:last-child)::after { display: none; }
+  .steps li b { font-size: 13px; line-height: 18px; }
+  .steps li b::before { content: counter(st) ". "; }
+  .steps li p { font-size: 12.5px; line-height: 18px; }
+  .anatomy { padding: 16px; border-radius: var(--r-lg); }
+  .ana-pin { width: 20px; height: 20px; font-size: 11px; }
+  .ana-list { grid-template-columns: minmax(0, 1fr); }
+  .words, .a11y { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) { .pin::after { animation: none; display: none; } }
+.sub-h { margin: 36px 0 14px; font-size: 17px; line-height: 24px; font-weight: 700; }
+.sub-h:first-of-type { margin-top: 8px; }
+.bt-shots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.bt-shots figure { margin: 0; display: grid; gap: 12px; align-content: start; }
+.bt-shots img { width: 100%; max-width: 300px; justify-self: center; border-radius: 22px; box-shadow: 0 0 0 1px var(--border), 0 18px 40px -22px rgba(17,24,39,.35); display: block; }
+.bt-shots figcaption { display: grid; gap: 4px; }
+.bt-shots figcaption b { font-size: 15px; }
+.bt-shots figcaption span { font-size: 13.5px; line-height: 20px; color: var(--text-2); }
+.bt-note { margin: 12px 0 0; font-size: 12.5px; color: var(--text-3); }
+.bt-trade { display: grid; grid-template-columns: 1.1fr 1fr 1fr; gap: 16px; }
+.bt-col { background: var(--surface); border-radius: var(--r-lg); box-shadow: var(--shadow-1); padding: 20px; display: grid; gap: 8px; align-content: start; border-top: 3px solid var(--border); }
+.bt-col.good { border-top-color: var(--success); }
+.bt-col.bad { border-top-color: var(--danger); }
+.bt-col b { font-size: 15px; }
+.bt-col p, .bt-col li { margin: 0; font-size: 14px; line-height: 21px; color: var(--text-2); }
+.bt-col ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+.bt-lead { margin: 0 0 14px; max-width: 760px; color: var(--text-2); font-size: 14.5px; line-height: 22px; }
+.bt-plan { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.bt-plan li { background: var(--surface); border-radius: var(--r-lg); box-shadow: var(--shadow-1); padding: 18px 20px; display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 12px; }
+.bt-plan li > span { width: 32px; height: 32px; border-radius: 10px; background: var(--primary-soft); color: var(--primary-text); display: grid; place-items: center; font-weight: 800; }
+.bt-plan b { font-size: 15px; display: block; margin-bottom: 4px; }
+.bt-plan p { margin: 0; font-size: 14px; line-height: 21px; color: var(--text-2); }
+@media (max-width: 860px) { .bt-trade, .bt-plan { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 640px) { .bt-shots { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 74%; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 8px; } .bt-shots figure { scroll-snap-align: start; } }
+</style>
+</head>
+<body>
+
+<header class="topnav">
+  <div class="container topnav-in">
+    <a class="logo" href="./"><img src="brand/app-icon.png?v=1798109854" alt="" width="30" height="30"><span>MyFPS</span></a>
+    <nav class="tabs" aria-label="Trang">
+      <a href="./">Màn hình</a>
+      <a href="design.html" aria-current="page">Thiết kế</a>
+      <a href="tokens.html">Design token</a>
+      <a href="store.html">Store</a>
+    </nav>
+    <span class="spacer"></span>
+    <img class="org" src="brand/logo.png?v=1798109854" alt="FPT Polyschool" width="67" height="26">
+  </div>
+</header>
+
+<main class="container">
+  <section class="d-hero">
+    <span class="kicker">Thuyết minh thiết kế</span>
+    <h1>Thiết kế xoay quanh một câu hỏi: <em>sinh viên và phụ huynh cần biết gì ngay khi mở ứng dụng?</em></h1>
+    <p>Trang này trình bày các quyết định thiết kế của MyFPS: mục tiêu, nguyên tắc, cách từng màn hình được bố trí, cách ứng dụng xử lý khi đang tải hay gặp lỗi, và những thay đổi đã thực hiện sau đợt dùng thử.</p>
+  </section>
+</main>
+<nav class="d-toc" aria-label="Mục lục"><div class="container" id="d-toc"><a href="#muc-tieu" data-key="muc-tieu">Mục tiêu</a><a href="#nguyen-tac" data-key="nguyen-tac">Nguyên tắc</a><a href="#man-hinh" data-key="man-hinh">Màn hình</a><a href="#hanh-trinh" data-key="hanh-trinh">Hành trình</a><a href="#thao-tac" data-key="thao-tac">Thao tác</a><a href="#trang-thai" data-key="trang-thai">Trạng thái</a><a href="#giai-phau" data-key="giai-phau">Thành phần</a><a href="#dieu-huong" data-key="dieu-huong">Điều hướng</a><a href="#ngon-tu" data-key="ngon-tu">Ngôn từ</a><a href="#nguoi-dung" data-key="nguoi-dung">Dùng thử</a><a href="#tiep-can" data-key="tiep-can">Tiếp cận</a><a href="#chu-lon" data-key="chu-lon">Chữ lớn</a><a href="#he-thong" data-key="he-thong">Hệ thống</a></div></nav>
+<main class="container">
+  <section class="sec" id="muc-tieu">
+    <div class="sec-head">
+      <span class="kicker">Mục tiêu</span>
+      <h2>Ba việc làm nhiều nhất, mỗi việc chỉ một lần chạm</h2>
+      <p>Xem lịch, xem điểm và kiểm tra học phí là ba nhu cầu chính, chung cho cả sinh viên lẫn phụ huynh. Cả ba đều nằm ngay trên thanh điều hướng dưới hoặc lưới truy cập nhanh ở Trang chủ.</p>
+    </div>
+    <div class="goals">
+      <div class="goal"><div class="goal-img"><img src="img/schedule-today.jpg?v=1798109854" alt="" loading="lazy"></div><div class="goal-body"><span class="tap">1 chạm · Thanh điều hướng</span><b>Hôm nay học gì, ở đâu?</b><p>Tab Lịch học mở thẳng vào lịch hôm nay, buổi sắp diễn ra được đưa lên đầu kèm phòng và giờ học.</p></div></div>
+      <div class="goal"><div class="goal-img"><img src="img/grades.jpg?v=1798109854" alt="" loading="lazy"></div><div class="goal-body"><span class="tap">1 chạm · Thanh điều hướng</span><b>Kết quả học tập ra sao?</b><p>Tab Học tập mở ngay điểm trung bình, tín chỉ tích lũy và trạng thái từng môn.</p></div></div>
+      <div class="goal"><div class="goal-img"><img src="img/finance.jpg?v=1798109854" alt="" loading="lazy"></div><div class="goal-body"><span class="tap">1 chạm · Trang chủ</span><b>Còn phải nộp bao nhiêu?</b><p>Mục Học phí trong Truy cập nhanh hiển thị số dư, khoản cần nộp và nút thanh toán.</p></div></div>
+    </div>
+  </section>
+
+  <section class="sec" id="nguyen-tac">
+    <div class="sec-head">
+      <span class="kicker">Nguyên tắc</span>
+      <h2>Sáu nguyên tắc áp dụng cho mọi màn hình</h2>
+    </div>
+    <div class="principles">
+      <div class="pr"><span class="pr-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h10M4 18h6"/></svg></span><b>Điều quan trọng nhất lên đầu</b><p>Mỗi màn hình mở ra bằng thông tin cần nhất: buổi học tiếp theo, điểm trung bình, số dư khả dụng. Chi tiết nằm bên dưới hoặc trong bảng trượt.</p></div>
+      <div class="pr"><span class="pr-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg></span><b>Một hệ thống thiết kế duy nhất</b><p>Màu sắc, cỡ chữ, khoảng cách, bo góc dùng chung một bộ token. Thẻ, nút, nhãn trạng thái trông và hoạt động giống nhau ở mọi nơi.</p></div>
+      <div class="pr"><span class="pr-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><circle cx="12" cy="12" r="4"/></svg></span><b>Mọi trạng thái đều có thiết kế</b><p>Đang tải, không có dữ liệu, mất kết nối: mỗi trường hợp có màn hình riêng, nói rõ chuyện gì đang xảy ra và có nút thử lại.</p></div>
+      <div class="pr"><span class="pr-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M9 17.5h6"/></svg></span><b>Dùng thoải mái bằng một tay</b><p>Điều hướng chính đặt ở cạnh dưới. Chi tiết mở bằng bảng trượt từ dưới lên. Vùng chạm tối thiểu 44 pt theo khuyến nghị của Apple.</p></div>
+      <div class="pr"><span class="pr-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7V5h16v2M12 5v14M9 19h6"/></svg></span><b>Chữ rõ ràng, cỡ chữ ổn định</b><p>Font hệ thống của từng nền tảng, toàn bộ bằng tiếng Việt. Cỡ chữ cố định để bố cục không vỡ khi máy đặt cỡ chữ lớn.</p></div>
+      <div class="pr"><span class="pr-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4.5 6v5.5c0 4.5 3.2 8.2 7.5 9.5 4.3-1.3 7.5-5 7.5-9.5V6z"/><path d="m9 12 2 2 4-4"/></svg></span><b>Tôn trọng thông tin cá nhân</b><p>Số giấy tờ tùy thân được che một phần. Màn hình điểm, học phí và hồ sơ được che ở danh sách ứng dụng gần đây (iOS và Android 13 trở lên).</p></div>
+    </div>
+  </section>
+
+  <section class="sec" id="man-hinh">
+    <div class="sec-head">
+      <span class="kicker">Màn hình tiêu biểu</span>
+      <h2>Từng chi tiết đều có lý do</h2>
+      <p>Sáu màn hình được chú thích chi tiết. Chọn một màn, rồi chạm vào số trên ảnh hoặc trong danh sách để xem giải thích.</p>
+    </div>
+    <div class="walk-tabs" id="walk-tabs" role="tablist" aria-label="Chọn màn hình"></div>
+    <div id="walks"></div>
+  </section>
+
+
+  <section class="sec" id="hanh-trinh">
+    <div class="sec-head">
+      <span class="kicker">Hành trình người dùng</span>
+      <h2>Bốn tình huống quen thuộc, đi từng bước qua ứng dụng</h2>
+      <p>Thiết kế được kiểm tra bằng câu hỏi: từ lúc mở ứng dụng, người dùng cần bao nhiêu bước để có được thông tin? Cả bốn tình huống dưới đây đều xong trong ba màn hình.</p>
+    </div>
+    <div class="journeys">
+      <article class="journey">
+        <div class="j-head"><b>Đầu ngày: hôm nay học gì, ở phòng nào?</b><span>Trang chủ → Lịch học → Chi tiết buổi học</span></div>
+        <ol class="steps">
+          <li><img src="img/home.jpg?v=1798109854" alt="" loading="lazy"><b>Mở ứng dụng</b><p>Trang chủ đặt “Lịch học sắp tới” lên đầu, trên cả lưới truy cập nhanh.</p></li>
+          <li><img src="img/schedule-today.jpg?v=1798109854" alt="" loading="lazy"><b>Chạm “Xem tất cả”</b><p>Lịch hôm nay, buổi sắp tới được tách riêng lên đầu.</p></li>
+          <li><img src="img/schedule-lesson-detail.jpg?v=1798109854" alt="" loading="lazy"><b>Chạm buổi học</b><p>Bảng trượt hiện phòng, giảng viên, đường dẫn học trực tuyến và nội dung buổi.</p></li>
+        </ol>
+        <p class="j-why"><b>Vì sao như vậy:</b> Lịch học sắp tới từng nằm dưới lưới truy cập nhanh; sau góp ý từ đợt dùng thử, khối này được đưa lên đầu vì là thông tin sinh viên cần nhất mỗi ngày.</p>
+      </article>
+      <article class="journey">
+        <div class="j-head"><b>Cuối kỳ: điểm môn này bao nhiêu?</b><span>Học tập → Lịch sử học → Đầu điểm</span></div>
+        <ol class="steps">
+          <li><img src="img/grades.jpg?v=1798109854" alt="" loading="lazy"><b>Chạm tab Học tập</b><p>Điểm trung bình và tín chỉ tích lũy hiện ngay, không cần chọn gì thêm.</p></li>
+          <li><img src="img/grades-history.jpg?v=1798109854" alt="" loading="lazy"><b>Chọn Lịch sử học</b><p>Từng lượt học theo kỳ, kể cả lượt học lại, kèm trạng thái.</p></li>
+          <li><img src="img/grades-history-detail.jpg?v=1798109854" alt="" loading="lazy"><b>Chạm một môn</b><p>Bảng đầu điểm: Lab, Quiz, Assignment, Thi cuối môn kèm trọng số.</p></li>
+        </ol>
+        <p class="j-why"><b>Vì sao như vậy:</b> Đầu điểm từng chỉ xem được bằng cách nhấn giữ, thao tác mà nhiều người không biết; giờ chỉ cần chạm một lần như mọi danh sách khác.</p>
+      </article>
+      <article class="journey">
+        <div class="j-head"><b>Trước hạn nộp: còn phải đóng bao nhiêu?</b><span>Học phí → Công nợ → Thanh toán</span></div>
+        <ol class="steps">
+          <li><img src="img/finance.jpg?v=1798109854" alt="" loading="lazy"><b>Chạm Học phí ở Trang chủ</b><p>Số dư ví và tổng quan các khoản.</p></li>
+          <li><img src="img/finance-pre.jpg?v=1798109854" alt="" loading="lazy"><b>Chạm vào khoản</b><p>Mã công nợ, thời gian đăng ký và hạn nộp.</p></li>
+          <li><img src="img/finance-pay.jpg?v=1798109854" alt="" loading="lazy"><b>Chạm Thanh toán</b><p>Mã QR để nộp bằng ứng dụng ngân hàng, và lựa chọn trả góp.</p></li>
+        </ol>
+        <p class="j-why"><b>Vì sao như vậy:</b> Câu trả lời cho “còn nợ bao nhiêu” xuất hiện ngay ở màn đầu tiên; các bước sau chỉ dành cho người muốn xem chi tiết hoặc thanh toán.</p>
+      </article>
+      <article class="journey">
+        <div class="j-head"><b>Phụ huynh có hai con: hôm nay mỗi con học gì?</b><span>Chọn hồ sơ con → Trang chủ → Lịch học</span></div>
+        <ol class="steps">
+          <li><img src="img/parent-select-child.jpg?v=1798109854" alt="" loading="lazy"><b>Chọn hồ sơ con</b><p>Sau khi đăng nhập, phụ huynh thấy danh sách con đã liên kết.</p></li>
+          <li><img src="img/parent-home.jpg?v=1798109854" alt="" loading="lazy"><b>Xem Trang chủ của con</b><p>Lời chào kèm tên con; thẻ đổi con nằm ngay trên trang.</p></li>
+          <li><img src="img/parent-schedule.jpg?v=1798109854" alt="" loading="lazy"><b>Mở Lịch học</b><p>Cùng màn hình sinh viên đang dùng, dữ liệu theo con đang chọn.</p></li>
+        </ol>
+        <p class="j-why"><b>Vì sao như vậy:</b> Phụ huynh và con nhìn cùng một màn hình nên dễ trao đổi; tên con luôn hiện để không nhầm hồ sơ.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="sec" id="thao-tac">
+    <div class="sec-head">
+      <span class="kicker">Trải nghiệm thực tế</span>
+      <h2>Chuyển động ngắn, dứt khoát, đúng như trên điện thoại</h2>
+      <p>Ghi lại thao tác thật trên giao diện ứng dụng. Mọi chuyển cảnh dùng chung một bộ thời lượng và đường cong chuyển động, nên thao tác ở đâu cũng có cảm giác giống nhau.</p>
+    </div>
+    <div class="clips">
+      <div class="clip"><div class="clip-phone"><video data-src="video/lich.mp4" poster="img/schedule-today.jpg?v=1798109854" muted loop playsinline preload="none" aria-label="Video thao tác lịch học"></video></div><div><b>Lịch học</b><p>Chuyển giữa Hôm nay, Theo tuần, Theo khoảng và mở chi tiết buổi học.</p></div></div>
+      <div class="clip"><div class="clip-phone"><video data-src="video/hoc-tap.mp4" poster="img/grades.jpg?v=1798109854" muted loop playsinline preload="none" aria-label="Video thao tác bảng điểm"></video></div><div><b>Học tập</b><p>Cuộn bảng điểm, sang Lịch sử học và xem đầu điểm của một môn.</p></div></div>
+      <div class="clip"><div class="clip-phone"><video data-src="video/hoc-phi.mp4" poster="img/finance.jpg?v=1798109854" muted loop playsinline preload="none" aria-label="Video thao tác học phí"></video></div><div><b>Học phí</b><p>Ẩn và hiện số dư, xem lịch sử giao dịch và chi tiết một giao dịch.</p></div></div>
+      <div class="clip"><div class="clip-phone"><video data-src="video/bang-tin.mp4" poster="img/news.jpg?v=1798109854" muted loop playsinline preload="none" aria-label="Video thao tác bảng tin"></video></div><div><b>Bảng tin</b><p>Đổi giữa ba nhóm tin và mở một bài viết.</p></div></div>
+    </div>
+  </section>
+
+  <section class="sec" id="trang-thai">
+    <div class="sec-head">
+      <span class="kicker">Trạng thái</span>
+      <h2>Không có màn hình trắng hay thông báo lỗi khó hiểu</h2>
+      <p>Mỗi màn hình chính có đủ ba trạng thái phụ. Khung xương lúc tải giữ đúng bố cục để nội dung không bị nhảy; khi lỗi, ứng dụng nói rõ nguyên nhân và có nút thử lại. Trang Màn hình có đủ các trạng thái này cho từng chức năng.</p>
+    </div>
+    <div class="states">
+      <div class="state"><img src="img/schedule-loading.jpg?v=1798109854" alt="Lịch đang tải" loading="lazy"><div><b>Đang tải</b><p>Khung xương giữ bố cục.</p></div></div>
+      <div class="state"><img src="img/schedule-empty.jpg?v=1798109854" alt="Không có lịch" loading="lazy"><div><b>Không có dữ liệu</b><p>Nói rõ vì sao trống.</p></div></div>
+      <div class="state"><img src="img/schedule-error.jpg?v=1798109854" alt="Không tải được lịch" loading="lazy"><div><b>Lỗi</b><p>Nêu nguyên nhân, có nút thử lại.</p></div></div>
+    </div>
+  </section>
+
+
+  <section class="sec" id="giai-phau">
+    <div class="sec-head">
+      <span class="kicker">Giải phẫu một thành phần</span>
+      <h2>Thẻ buổi học: mỗi chi tiết đều lấy từ bộ token</h2>
+      <p>Thẻ “Lịch học sắp tới” ở Trang chủ. Không có giá trị nào được đặt tay: cỡ chữ, màu, khoảng cách, bo góc đều là token dùng chung. Nhờ vậy thẻ này đồng bộ với các thẻ buổi học ở màn Lịch học, và khi đổi một token, mọi thẻ đổi theo.</p>
+    </div>
+    <div class="anatomy">
+      <div class="ana-crop">
+        <img class="ana-img" src="img/anatomy-card.jpg?v=1798109854" alt="Thẻ buổi học ở Trang chủ" width="960" height="320">
+        <span class="ana-pin" style="left:3%;top:9%">1</span>
+        <span class="ana-pin" style="left:5%;top:34%">2</span>
+        <span class="ana-pin" style="left:21.5%;top:9%">3</span>
+        <span class="ana-pin" style="left:24.5%;top:24%">4</span>
+        <span class="ana-pin" style="left:96%;top:24%">5</span>
+        <span class="ana-pin" style="left:24.5%;top:44%">6</span>
+        <span class="ana-pin" style="left:26%;top:64%">7</span>
+        <span class="ana-pin" style="left:97%;top:86%">8</span>
+      </div>
+      <ol class="ana-list">
+        <li><span>1</span><div><b>Giờ bắt đầu</b><p>subheading · 15/21 · đậm 600. Cùng cỡ với tên môn để mắt đọc thành một hàng.</p></div></li>
+        <li><span>2</span><div><b>Giờ kết thúc</b><p>caption · 12/17 · 500. Nhỏ hơn vì ít quan trọng hơn giờ bắt đầu.</p></div></li>
+        <li><span>3</span><div><b>Mốc thời gian</b><p>Chấm và đường nối giữa các buổi tạo thành dòng thời gian; có vầng sáng chuyển động khi buổi học đang diễn ra.</p></div></li>
+        <li><span>4</span><div><b>Tên môn</b><p>subheading · 15/21 · 600, một dòng, tự cắt bớt nếu quá dài để thẻ không bị cao lên.</p></div></li>
+        <li><span>5</span><div><b>Ca học</b><p>caption · 12/17 · 500, đặt cùng hàng với tên môn.</p></div></li>
+        <li><span>6</span><div><b>Phòng và lớp</b><p>Biểu tượng 14 pt + bodySmall · 13/19, màu textTertiary. Tự đổi sang biểu tượng camera khi buổi học trực tuyến.</p></div></li>
+        <li><span>7</span><div><b>Nhãn trạng thái</b><p>StatusPill: chữ caption, đệm 8 × 2 pt, bo tròn hoàn toàn. Dùng lại ở lịch, điểm, học phí.</p></div></li>
+        <li><span>8</span><div><b>Khung thẻ</b><p>Nền surface, viền border, đệm 12 pt (ms), bo góc 14 pt (md). Cả thẻ là một vùng chạm.</p></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="sec" id="dieu-huong">
+    <div class="sec-head">
+      <span class="kicker">Điều hướng</span>
+      <h2>Bốn cấp màn hình, mỗi cấp một cách quay lại</h2>
+      <p>Người dùng luôn biết mình đang ở đâu và quay về bằng cách nào, nhờ quy tắc thống nhất cho mọi màn hình.</p>
+    </div>
+    <div class="levels">
+      <div class="lv"><div class="lv-name"><span>1</span><b>Tab chính</b></div><p>Năm điểm xuất phát trên thanh điều hướng dưới, có nhãn chữ dưới biểu tượng. Tiêu đề lớn căn trái.</p><p class="ex">Trang chủ, Lịch học, Học tập, Bảng tin, Cá nhân</p></div>
+      <div class="lv"><div class="lv-name"><span>2</span><b>Màn chức năng</b></div><p>Mở từ Trang chủ hoặc thông báo. Giữ nguyên kiểu tiêu đề của tab, thêm nút quay lại, thanh điều hướng vẫn hiện.</p><p class="ex">Học phí, Điểm danh, Trung tâm hỗ trợ, Thông báo</p></div>
+      <div class="lv"><div class="lv-name"><span>3</span><b>Chi tiết</b></div><p>Một mục cụ thể bên trong màn trước. Tiêu đề gọn căn giữa vì tên bài thường dài.</p><p class="ex">Chi tiết bài viết, câu trả lời hỏi đáp</p></div>
+      <div class="lv"><div class="lv-name"><span>4</span><b>Toàn màn hình</b></div><p>Việc làm xong là đóng, có nút đóng riêng, ẩn thanh điều hướng để tập trung.</p><p class="ex">Thông báo quan trọng, chọn hồ sơ con</p></div>
+    </div>
+  </section>
+
+
+  <section class="sec" id="ngon-tu">
+    <div class="sec-head">
+      <span class="kicker">Ngôn từ</span>
+      <h2>Nói chuyện như một người thật, đúng với từng vai trò</h2>
+      <p>Bốn quy tắc cho mọi câu chữ trong ứng dụng: gọi sinh viên là “bạn” và phụ huynh là “Phụ huynh”; chỉ dùng tiếng Việt; lỗi kèm một mã ngắn để bộ phận hỗ trợ tra cứu; khi có sự cố, nói rõ chuyện gì xảy ra và nên làm gì tiếp. Thông báo lỗi được quản lý tập trung trong một danh mục, nên cùng một lỗi luôn được nói giống nhau ở mọi nơi.</p>
+    </div>
+    <div class="words">
+      <div class="word"><span class="w-when">Mất kết nối khi tải lịch</span><b>Không tải được lịch</b><p>Không kết nối được máy chủ. Bạn kiểm tra mạng rồi thử lại nhé.</p><span class="w-why">Nêu nguyên nhân có thể và việc cần làm, kèm nút Thử lại ngay bên dưới.</span></div>
+      <div class="word"><span class="w-when">Ngày không có buổi học</span><b>Không có lịch</b><p>Hôm nay bạn không có lịch học hoặc lịch thi.</p><span class="w-why">Khẳng định rõ là không có lịch, để sinh viên không nghĩ ứng dụng bị lỗi.</span></div>
+      <div class="word"><span class="w-when">Hệ thống bảng điểm gặp sự cố</span><b>Không tải được bảng điểm</b><p>Hệ thống đang gặp sự cố. Bạn thử lại sau ít phút nhé.</p><span class="w-why">Lỗi đến từ hệ thống thì nói là hệ thống, không đổ cho người dùng.</span></div>
+      <div class="word"><span class="w-when">Phụ huynh nhập sai mã xác thực</span><b>Báo ngay dưới ô nhập</b><p>Mã xác thực chưa đúng. Phụ huynh vui lòng kiểm tra lại.</p><span class="w-why">Xưng hô theo vai trò; lỗi nhỏ thì báo tại chỗ, không bật hộp thoại.</span></div>
+      <div class="word"><span class="w-when">Chạm vào tính năng chưa phát hành</span><b>Tính năng đang phát triển</b><p>Nhà trường đang hoàn thiện tính năng này, bạn quay lại sau nhé!</p><span class="w-why">Thân thiện và trung thực, không để người dùng gặp màn hình trống.</span></div>
+      <div class="word"><span class="w-when">Trước khi đăng xuất</span><b>Đăng xuất</b><p>Bạn có chắc muốn đăng xuất khỏi MyFPS?</p><span class="w-why">Hỏi lại trước thao tác khó hoàn tác; nút xác nhận màu đỏ để không bấm nhầm.</span></div>
+    </div>
+  </section>
+
+  <section class="sec" id="nguoi-dung">
+    <div class="sec-head">
+      <span class="kicker">Kiểm chứng với người dùng</span>
+      <h2>Thiết kế đã được chỉnh sửa sau đợt dùng thử</h2>
+      <p>MyFPS dùng chung nền tảng với MyFPL, nên kế thừa toàn bộ thay đổi từ đợt dùng thử (UAT) của nền tảng này.</p>
+    </div>
+    <div class="uat">
+      <div class="uat-big"><b>28</b><span>góp ý từ đợt dùng thử đã được xử lý</span><p>Một số ví dụ bên cạnh: mỗi góp ý là một vấn đề gặp phải khi dùng thử, và thay đổi tương ứng trong ứng dụng.</p></div>
+      <div class="fixes">
+        <div class="fix"><span class="q">Góp ý: Các nút điều hướng phía dưới chưa rõ chức năng.</span><span class="a">Thêm nhãn chữ dưới từng biểu tượng trên thanh điều hướng.</span></div>
+        <div class="fix"><span class="q">Góp ý: Cỡ chữ thay đổi theo cài đặt máy làm vỡ bố cục.</span><span class="a">Cố định cỡ chữ trên toàn ứng dụng.</span></div>
+        <div class="fix"><span class="q">Góp ý: Phải nhấn giữ mới xem được chi tiết, mất thời gian.</span><span class="a">Bỏ thao tác nhấn giữ, chi tiết mở bằng một lần chạm.</span></div>
+        <div class="fix"><span class="q">Góp ý: Hai tab trong Học tập gần như cùng thông tin.</span><span class="a">Gộp còn ba tab rõ ràng: Tổng hợp, Lịch sử học, VHPT.</span></div>
+        <div class="fix"><span class="q">Góp ý: Chọn khoảng ngày không rõ đâu là ngày bắt đầu, đâu là ngày kết thúc.</span><span class="a">Lịch chọn ngày tô sáng cả khoảng và ghi rõ Từ ngày, Đến ngày.</span></div>
+        <div class="fix"><span class="q">Góp ý: Lịch học sắp tới nên nằm trên cùng Trang chủ.</span><span class="a">Đưa Lịch học sắp tới lên trước Truy cập nhanh.</span></div>
+      </div>
+    </div>
+  </section>
+
+
+  <section class="sec" id="tiep-can">
+    <div class="sec-head">
+      <span class="kicker">Khả năng tiếp cận</span>
+      <h2>Đọc rõ, chạm trúng, dùng được với trình đọc màn hình</h2>
+      <p>Độ tương phản của từng cặp màu được tính theo chuẩn WCAG 2.1 ở trang Design token, gồm cả những cặp chưa đạt và hướng điều chỉnh cụ thể.</p>
+    </div>
+    <div class="a11y">
+      <div class="a11y-card"><b>17,7 : 1</b><span>Chữ chính trên nền trắng</span><p>Đạt mức AAA, mức cao nhất của WCAG (yêu cầu 7 : 1).</p></div>
+      <div class="a11y-card"><b>44 pt</b><span>Vùng chạm tối thiểu</span><p>Theo khuyến nghị của Apple, tránh chạm nhầm khi dùng một tay.</p></div>
+      <div class="a11y-card"><b>Cố định</b><span>Cỡ chữ</span><p>Bố cục không vỡ khi máy đặt cỡ chữ lớn; thay đổi sau đợt dùng thử. Đánh đổi của quyết định này được phân tích ngay bên dưới.</p></div>
+      <div class="a11y-card"><b>Có mô tả</b><span>Nút biểu tượng</span><p>Quay lại, Đóng, Thông báo, Tìm kiếm… đọc được bằng VoiceOver và TalkBack.</p></div>
+    </div>
+    <p style="margin-top:16px"><a class="tap" href="tokens.html#tiep-can">Xem bảng độ tương phản đầy đủ →</a></p>
+  </section>
+  <section class="sec" id="chu-lon">
+    <div class="sec-head">
+      <span class="kicker">Phụ huynh và người lớn tuổi</span>
+      <h2>Khi người dùng mắt kém và đã chỉnh chữ to trên điện thoại</h2>
+      <p>Phụ huynh là nhóm người dùng thứ hai của MyFPS, và nhiều người có thể đã tăng cỡ chữ trong cài đặt máy. Phần này kiểm tra thực tế ứng dụng phản ứng ra sao, chỉ rõ chỗ đánh đổi trong thiết kế hiện tại và hướng điều chỉnh đề xuất.</p>
+    </div>
+
+    <h3 class="sub-h">Kiểm tra trên máy: cùng một màn Lịch học, ba cài đặt</h3>
+    <div class="bt-shots">
+      <figure><img src="img/a11y-scale-100.jpg?v=1798109854" alt="Màn Lịch học ở cài đặt mặc định" loading="lazy"><figcaption><b>Mặc định</b><span>Cỡ chữ và kích thước hiển thị chuẩn của máy.</span></figcaption></figure>
+      <figure><img src="img/a11y-font-200.jpg?v=1798109854" alt="Màn Lịch học khi cỡ chữ hệ thống đặt 200%" loading="lazy"><figcaption><b>Cỡ chữ hệ thống 200%</b><span>Chữ trong ứng dụng giữ nguyên; chỉ thanh trạng thái của máy to lên. Người dùng đã chỉnh chữ to không được hưởng lợi.</span></figcaption></figure>
+      <figure><img src="img/a11y-display-large.jpg?v=1798109854" alt="Màn Lịch học khi kích thước hiển thị đặt lớn hơn" loading="lazy"><figcaption><b>Kích thước hiển thị lớn hơn</b><span>Toàn bộ giao diện phóng to theo cùng tỉ lệ. Tên môn dài tự xuống dòng, hàng bộ lọc chuyển sang cuộn ngang, không có chữ nào bị cắt mất.</span></figcaption></figure>
+    </div>
+    <p class="bt-note">Chụp trên máy ảo Android, màn hình 1080 × 2400. Kích thước hiển thị được tăng khoảng 20% so với mặc định.</p>
+
+    <h3 class="sub-h">Vì sao hiện tại cỡ chữ được cố định</h3>
+    <div class="bt-trade">
+      <div class="bt-col">
+        <b>Quyết định</b>
+        <p>Theo góp ý ở đợt dùng thử, cỡ chữ được khoá cho toàn ứng dụng: chữ không đổi theo cài đặt cỡ chữ của máy. Mục tiêu là giữ bố cục ổn định và giống nhau trên mọi máy, kể cả máy đang đặt chữ rất lớn.</p>
+      </div>
+      <div class="bt-col good">
+        <b>Được</b>
+        <ul><li>Mọi máy thấy cùng một bố cục đã được kiểm duyệt.</li><li>Số tiền, giờ học, điểm số không bao giờ bị cắt.</li><li>Chữ nội dung chính đã ở mức 15 pt, tiêu đề 17–28 pt, số liệu quan trọng 20–36 pt.</li></ul>
+      </div>
+      <div class="bt-col bad">
+        <b>Mất</b>
+        <ul><li>Người đã tăng cỡ chữ trên máy, thường là người lớn tuổi, không thấy chữ to hơn.</li><li>Chưa đáp ứng tiêu chí 1.4.4 của WCAG: phóng chữ tới 200% mà không mất nội dung.</li><li>Chữ phụ nhỏ nhất 11–12 pt (nhãn điều hướng, giờ kết thúc, đơn vị tiền) khó đọc với người lão thị.</li></ul>
+      </div>
+    </div>
+
+    <h3 class="sub-h">Điều đang giúp người mắt kém</h3>
+    <div class="a11y">
+      <div class="a11y-card"><b>17,7 : 1</b><span>Tương phản chữ chính</span><p>Gấp hơn hai lần mức AAA yêu cầu; chữ vẫn rõ khi giảm độ sáng màn hình.</p></div>
+      <div class="a11y-card"><b>Phóng được</b><span>Kích thước hiển thị</span><p>Cài đặt này của Android vẫn phóng toàn bộ ứng dụng, như ảnh thứ ba ở trên. iOS có chế độ Thu phóng màn hình tương tự.</p></div>
+      <div class="a11y-card"><b>Thông tin lớn</b><span>Đặt số liệu lên đầu</span><p>Điểm trung bình, số dư, giờ học dùng chữ số cỡ 20–36 pt, dễ đọc ngay cả khi chỉ nhìn lướt.</p></div>
+      <div class="a11y-card"><b>Có nhãn chữ</b><span>Không đoán biểu tượng</span><p>Mỗi tab có tên bên dưới, nút biểu tượng có mô tả cho trình đọc màn hình.</p></div>
+    </div>
+
+    <h3 class="sub-h">Hướng điều chỉnh đề xuất cho phụ huynh</h3>
+    <p class="bt-lead">Phụ huynh đã đăng nhập được vào MyFPS, nên đây là nhóm chịu ảnh hưởng trực tiếp của việc khóa cỡ chữ. Bốn bước dưới đây là đề xuất, chưa có trong ứng dụng.</p>
+    <ol class="bt-plan">
+      <li><span>1</span><div><b>Cho chữ nội dung to theo máy, có giới hạn</b><p>Tên môn, điểm, số tiền, nội dung bài viết theo cỡ chữ của máy, tối đa khoảng 1,5 lần. Những chỗ chật như thanh điều hướng, nhãn trạng thái, nút chuyển chế độ vẫn giữ cố định. Toàn bộ chữ trong ứng dụng đã đi qua một điểm kiểm soát duy nhất, nên thay đổi gói gọn ở đó, không phải sửa từng màn.</p></div></li>
+      <li><span>2</span><div><b>Bố cục co giãn ở những điểm chật</b><p>Thẻ buổi học cho tên môn xuống hai dòng, cột giờ xếp dọc khi chữ to; số tiền lớn tự xuống dòng phần đơn vị. Ảnh thứ ba cho thấy thẻ đã chịu được việc xuống dòng, phần còn lại là chuẩn hoá cho mọi thẻ.</p></div></li>
+      <li><span>3</span><div><b>Nâng chữ phụ nhỏ nhất</b><p>Đưa nhãn 11 pt lên 12 pt và chữ phụ 12 pt lên 13 pt ở những nơi chứa thông tin cần đọc, như giờ kết thúc và đơn vị tiền.</p></div></li>
+      <li><span>4</span><div><b>Kiểm thử ở bốn mức</b><p>Cỡ chữ 100%, 130%, 200% và kích thước hiển thị lớn nhất, trên máy màn hình nhỏ. Màn nào không đạt thì sửa bố cục, không quay lại khoá chữ.</p></div></li>
+    </ol>
+  </section>
+  <section class="sec" id="he-thong">
+    <div class="sec-head">
+      <span class="kicker">Hệ thống thiết kế</span>
+      <h2>Nhất quán nhờ một bộ token dùng chung</h2>
+      <p>Toàn bộ giao diện dựng từ cùng một bộ màu, kiểu chữ, khoảng cách, bo góc, đổ bóng và chuyển động, lấy trực tiếp từ mã nguồn.</p>
+    </div>
+    <div class="secure">
+      <a class="pr" href="tokens.html#mau-sac" style="text-decoration:none;color:inherit"><b>Màu sắc</b><p>Cam thương hiệu #F97316 cho hành động chính; nền xám lạnh để thẻ trắng nổi lên; màu trạng thái luôn đi kèm nền nhạt.</p><span class="tap">Xem bảng màu →</span></a>
+      <a class="pr" href="tokens.html#kieu-chu" style="text-decoration:none;color:inherit"><b>Kiểu chữ</b><p>12 cỡ chữ có vai trò rõ ràng, từ số lớn trên bảng điểm tới chú thích nhỏ.</p><span class="tap">Xem kiểu chữ →</span></a>
+      <a class="pr" href="tokens.html#thanh-phan" style="text-decoration:none;color:inherit"><b>Thành phần</b><p>Nút, nhãn trạng thái, thẻ, ô tìm kiếm, thanh điều hướng dùng lại ở mọi màn hình.</p><span class="tap">Xem thành phần →</span></a>
+    </div>
+  </section>
+
+  <section class="end">
+    <div><h2>Xem toàn bộ màn hình của ứng dụng</h2><p>Mọi chức năng, kèm luồng thao tác và đầy đủ các trạng thái.</p></div>
+    <div class="actions"><a class="btn btn-primary" href="./#chuc-nang">Xem màn hình</a><a class="btn btn-ghost" href="tokens.html">Design token</a></div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="container foot-in">
+    <div class="foot-brand"><img src="brand/app-icon.png?v=1798109854" alt="" width="44" height="44"><div><b>MyFPS</b><span>Sinh viên &amp; Phụ huynh FPT Polytechnic School</span></div></div>
+    <nav class="foot-nav" aria-label="Các trang"><a href="./">Màn hình</a><a href="design.html" aria-current="page">Thiết kế</a><a href="tokens.html">Design token</a><a href="store.html">Store</a></nav>
+    <img class="foot-org" src="brand/logo.png?v=1798109854" alt="FPT Polyschool" width="90" height="35">
+  </div>
+  <div class="container foot-note"><p>Ảnh chụp từ bản ứng dụng đang phát triển, dùng dữ liệu minh họa.</p><p>© 2026 FPT Polytechnic School</p></div>
+</footer>
+
+<script>
+// Chú thích trên ảnh: [y% theo ảnh gốc 1080×2400, tiêu đề, thấy gì, vì sao]
+const WALKS = [
+  { img: 'schedule-today', title: 'Lịch hôm nay', lead: 'Mục tiêu: trong vài giây sinh viên biết buổi học tiếp theo là gì, lúc nào, ở đâu.', pins: [
+    [13.7, 'Ba cách xem trong một thanh chuyển', 'Hôm nay, Theo tuần, Theo khoảng nằm cạnh nhau ở đầu màn hình.', 'Ba nhu cầu khác nhau (hôm nay học gì, tuần này bận ra sao, xem lại một giai đoạn) dùng chung một chỗ, không phải tìm ở nhiều màn.'],
+    [27, 'Thẻ “Tiếp theo”', 'Buổi học sắp diễn ra được tách khỏi danh sách, kèm giờ học và phòng.', 'Câu hỏi thường gặp nhất là “buổi tới học gì, ở đâu, còn bao lâu”. Trả lời ngay ở vị trí đầu tiên mắt nhìn tới.'],
+    [47.9, 'Lọc nhanh và công cụ', 'Chip Tất cả / Lịch học / Lịch thi, bên phải là tìm kiếm và lọc theo lớp.', 'Bộ lọc dùng thường xuyên để dạng chip một chạm; công cụ ít dùng hơn thu gọn thành biểu tượng để không chiếm chỗ.'],
+    [60, 'Trạng thái điểm danh trên từng buổi', 'Nhãn “Có mặt” màu xanh, “Vắng” màu đỏ ngay bên phải buổi học.', 'Sinh viên biết mình đã được điểm danh chưa mà không phải mở màn khác; màu trạng thái giống nhau ở mọi nơi trong ứng dụng.'],
+    [93.5, 'Thanh điều hướng có nhãn', 'Năm tab với biểu tượng kèm chữ; tab đang mở tô màu cam.', 'Đợt dùng thử cho thấy chỉ có biểu tượng thì khó đoán; thêm nhãn chữ giúp lần đầu dùng cũng không nhầm.'],
+  ], decisions: [
+    ['Vì sao dạng danh sách mà không phải lịch tháng?', 'Sinh viên chủ yếu cần biết hôm nay và vài ngày tới. Danh sách hiện đủ giờ, tên môn, phòng và trạng thái trên một dòng, điều mà ô lịch tháng trên màn hình điện thoại không chứa nổi. Xem cả tuần đã có tab Theo tuần với dải ngày ở đầu.'],
+    ['Vì sao chọn khoảng thời gian giới hạn 31 ngày?', 'Đủ để xem một tháng hoặc một block, đồng thời giữ danh sách đủ ngắn để đọc trên điện thoại và tải nhanh.'],
+  ] },
+  { img: 'grades', title: 'Bảng điểm', lead: 'Kết quả học tập là thông tin nhạy cảm và quan trọng. Thiết kế ưu tiên sự rõ ràng: con số lớn trước, chi tiết sau, quy định được nói rõ.', flip: true, pins: [
+    [21.9, 'Ghi chú quy định ngay đầu', 'Dải ghi chú cam nhạt nhắc Giáo dục thể chất, Giáo dục quốc phòng, Thực tập tốt nghiệp không tính vào điểm trung bình.', 'Đây là thắc mắc phổ biến khi điểm trung bình khác với tự tính. Đặt câu trả lời ngay cạnh con số giúp giảm hiểu nhầm và câu hỏi gửi phòng đào tạo.'],
+    [33.9, 'Hai thang điểm cạnh nhau', 'Điểm trung bình hệ 10 và hệ 4 cùng cỡ chữ số lớn.', 'Mỗi thang phục vụ một mục đích (xét học lực, nộp hồ sơ, du học), nên cả hai được trình bày ngang hàng.'],
+    [43, 'Tiến độ tín chỉ', 'Thanh tiến độ cho biết đã tích lũy bao nhiêu trên tổng số tín chỉ.', 'Một thanh ngang cho cảm giác “đã đi được bao xa” nhanh hơn việc tự so hai con số.'],
+    [47.8, 'Năm trạng thái môn học', 'Đạt, Miễn giảm, Chưa đạt, Đang học, Chưa học, mỗi trạng thái một màu.', 'Màu cố định trên toàn ứng dụng: thấy màu đỏ ở bất kỳ đâu cũng hiểu là chưa đạt.'],
+    [76.6, 'Chạm để xem chi tiết', 'Mỗi môn hiện điểm, tín chỉ, kỳ học, trạng thái; chạm để xem điểm chữ và mã chuyển đổi.', 'Danh sách giữ gọn để lướt nhanh; thông tin ít dùng nằm trong bảng trượt.'],
+  ], decisions: [
+    ['Vì sao Học tập chỉ còn ba tab?', 'Bản trước có bốn tab, trong đó Theo kỳ và Lịch sử học gần như cùng thông tin. Sau góp ý từ đợt dùng thử, hai tab được gộp; Lịch sử học có thêm bộ lọc học kỳ để thay thế.'],
+    ['Vì sao bỏ thao tác nhấn giữ?', 'Nhấn giữ là thao tác ẩn, người dùng không biết là có. Chi tiết giờ mở bằng một lần chạm thông thường.'],
+  ] },
+  { img: 'finance', title: 'Học phí', lead: 'Liên quan đến tiền nên cần chính xác và dễ kiểm tra. Màn hình trả lời theo thứ tự: còn bao nhiêu, còn nợ bao nhiêu, đã giao dịch những gì.', pins: [
+    [18.3, 'Số dư khả dụng', 'Con số lớn nhất màn hình, có nút con mắt để ẩn số dư.', 'Số dư là điều đầu tiên sinh viên muốn biết; nút ẩn hữu ích khi mở ứng dụng ở nơi đông người.'],
+    [24.3, 'Chia theo ví', 'Ví học phí, ví ưu đãi và khoản tạm khóa hiển thị riêng.', 'Tiền ưu đãi và tiền tạm khóa không dùng được như tiền học phí. Tách riêng để sinh viên không nhầm là mình có nhiều tiền hơn thực tế.'],
+    [31.8, 'Tình trạng công nợ', 'Một dải cho biết còn khoản phải nộp hay đã nộp đủ.', 'Trả lời ngay câu “còn nợ không” trước khi người dùng phải đọc từng khoản.'],
+    [53, 'Trạng thái từng khoản', 'Nhãn “Chưa thanh toán” trên mỗi khoản cần nộp.', 'Nhìn lướt là biết khoản nào còn phải làm, không cần đọc kỹ số tiền.'],
+    [59.5, 'Một hành động chính', 'Nút Thanh toán là nút nổi bật nhất trên khoản cần nộp.', 'Mỗi màn chỉ có một nút nổi bật nhất, người dùng không phải cân nhắc nên bấm nút nào.'],
+  ], decisions: [
+    ['Vì sao không để toàn bộ lịch sử giao dịch ngay trên màn đầu?', 'Phần lớn lần mở là để xem số dư và khoản phải nộp. Lịch sử nằm ở tab riêng, có bộ lọc Nạp tiền và Trừ tiền, gom theo tháng để đối chiếu.'],
+    ['Vì sao định dạng số thống nhất?', 'Toàn bộ ứng dụng dùng chung một quy ước số và tiền theo góp ý từ đợt dùng thử, nên số tiền ở mọi màn đọc giống nhau.'],
+  ] },
+  { img: 'login', title: 'Đăng nhập', lead: 'Ấn tượng đầu tiên. Một câu hỏi duy nhất, hai lựa chọn rõ ràng, luôn có lối thoát khi gặp sự cố.', flip: true, pins: [
+    [5.5, 'Nhận diện nhà trường', 'Logo FPT Polyschool và hình ảnh tòa nhà ở nửa trên màn hình.', 'Người dùng nhận ra ngay đây là ứng dụng chính thức của trường trước khi nhập bất kỳ thông tin nào.'],
+    [36, 'Một câu hỏi duy nhất', '“Bạn là Sinh viên hay Phụ huynh?”', 'Mỗi vai trò đăng nhập theo cách khác nhau (FE ID hoặc số điện thoại). Tách từ bước đầu giúp mỗi người chỉ thấy đúng thứ mình cần.'],
+    [49.5, 'Thẻ vai trò lớn, dễ chạm', 'Mỗi thẻ có biểu tượng, tên vai trò và mô tả cách đăng nhập.', 'Cả thẻ là vùng chạm, dễ bấm bằng ngón cái. Ứng dụng ghi nhớ lựa chọn nên lần sau đi thẳng vào màn đăng nhập.'],
+    [86, 'Lối thoát khi gặp sự cố', 'Đường dẫn hỗ trợ đăng nhập mở danh sách hotline từng cơ sở.', 'Người không đăng nhập được là người cần giúp nhất, nên trợ giúp nằm ngay tại màn đăng nhập, chạm vào số là gọi được.'],
+  ], decisions: [
+    ['Vì sao tách chọn vai trò thành bước riêng?', 'Đây là thay đổi sau đợt dùng thử. Vai trò được ghi nhớ, và nút “Đổi vai trò” luôn ở góc trên để đổi lại khi cần.'],
+  ] },
+  { img: 'news', title: 'Bảng tin', lead: 'Tin nhà trường nhiều và đa dạng. Thiết kế giúp đọc lướt nhanh và không bỏ sót tin quan trọng.', pins: [
+    [13.6, 'Ba nhóm tin', 'Học tập, Hoạt động, Học phí.', 'Chia theo mối quan tâm của sinh viên thay vì theo phòng ban đăng tin.'],
+    [19.2, 'Bài ghim đứng đầu', 'Bài được ghim có biểu tượng huy chương.', 'Thông báo quan trọng không bị trôi xuống dưới khi có nhiều tin mới.'],
+    [23.2, 'Nguồn và thời gian', 'Tên người đăng và ngày đăng; bài trong một tuần gần đây ghi tương đối như “2 giờ trước”.', 'Thời gian tương đối giúp biết ngay tin mới hay cũ mà không phải đọc ngày tháng.'],
+    [28.8, 'Đánh dấu chưa đọc', 'Chấm cam ở bên phải bài chưa mở.', 'Quy ước quen thuộc từ các ứng dụng nhắn tin, không cần giải thích.'],
+    [61.8, 'Biết khi nào đã hết', 'Dòng “Đã hiển thị tất cả bài viết” ở cuối danh sách.', 'Người dùng không phải kéo thêm để chắc rằng đã xem hết.'],
+  ], decisions: [
+    ['Vì sao bài viết không có ảnh bìa?', 'Danh sách tập trung vào tiêu đề để đọc lướt được nhiều tin trên một màn hình; nội dung đầy đủ, có định dạng, nằm ở trang chi tiết.'],
+  ] },
+  { img: 'support', title: 'Trung tâm hỗ trợ', lead: 'Hai cách tìm câu trả lời: gõ câu hỏi, hoặc đi theo phòng ban phụ trách. Cả hai đều dẫn tới cùng một câu trả lời.', flip: true, pins: [
+    [14.7, 'Tìm kiếm ngay đầu', 'Ô tìm câu hỏi đặt trên cùng.', 'Người đã biết mình cần gì đi thẳng tới câu trả lời.'],
+    [32, 'Tám phòng ban', 'Danh mục dạng lưới biểu tượng: DVSV, Khảo thí, Đào tạo, Hành chính, CTSV, QHDN, IT, SV mới nhập học.', 'Người chưa biết diễn đạt câu hỏi vẫn tìm được theo phòng phụ trách.'],
+    [50, 'Câu hỏi thường gặp', 'Những câu hỏi được quan tâm nhiều hiện sẵn bên dưới.', 'Phần lớn thắc mắc lặp lại; trả lời sẵn giúp giảm cuộc gọi tới phòng ban.'],
+    [56, 'Biết ai trả lời', 'Mỗi câu hỏi ghi tên phòng ban phụ trách.', 'Sinh viên biết cần liên hệ ai nếu câu trả lời chưa đủ.'],
+  ], decisions: [
+    ['Nội dung lấy từ đâu?', 'Câu hỏi và câu trả lời do nhà trường quản lý và cập nhật, ứng dụng chỉ hiển thị.'],
+  ] },
+];
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+document.getElementById('walks').innerHTML = WALKS.map((w, wi) => `<article class="walk${w.flip ? ' flip' : ''}" data-w="${wi}">
+  <div class="shot"><img src="img/${w.img}.jpg?v=1798109854" alt="Màn hình ${esc(w.title)}" loading="lazy" width="540" height="1200">
+    ${w.pins.map(([y], i) => `<button class="pin" type="button" style="left:${w.flip ? 0 : 100}%;top:${y}%" data-i="${i}" aria-label="Chú thích ${i + 1}">${i + 1}</button>`).join('')}</div>
+  <div class="walk-copy"><h3>${esc(w.title)}</h3><p>${esc(w.lead)}</p>
+    <ol class="notes">${w.pins.map(([, t, what, why], i) => `<li data-i="${i}"><span>${i + 1}</span><div><b>${esc(t)}</b><p>${esc(what)}</p><p class="why"><em>Vì sao:</em> ${esc(why)}</p></div></li>`).join('')}</ol>
+    ${w.decisions ? `<div class="decisions"><h4>Câu hỏi thiết kế</h4>${w.decisions.map(([q, ans]) => `<details><summary>${esc(q)}</summary><p>${esc(ans)}</p></details>`).join('')}</div>` : ''}</div>
+</article>`).join('');
+
+// Chọn màn hình tiêu biểu: mỗi lần hiện một màn
+document.getElementById('walk-tabs').innerHTML = WALKS.map((w, i) => `<button type="button" role="tab" aria-selected="${i === 0}" data-w="${i}">${esc(w.title)}</button>`).join('');
+const walks = [...document.querySelectorAll('.walk')];
+const showWalk = (i) => {
+  walks.forEach((w, k) => { w.hidden = k !== i; });
+  document.querySelectorAll('#walk-tabs button').forEach((b, k) => b.setAttribute('aria-selected', String(k === i)));
+  const el = walks[i];
+  if (el.animate && !matchMedia('(prefers-reduced-motion: reduce)').matches) el.animate([{ opacity: 0, transform: 'translateY(12px)' }, { opacity: 1, transform: 'none' }], { duration: 320, easing: 'cubic-bezier(0.16, 1, 0.3, 1)' });
+};
+document.getElementById('walk-tabs').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) showWalk(Number(b.dataset.w)); });
+showWalk(0);
+
+function focusPin(walk, i) {
+  walk.querySelectorAll('.pin').forEach((p) => p.classList.toggle('on', p.dataset.i === String(i)));
+  walk.querySelectorAll('.notes li').forEach((li) => li.classList.toggle('on', li.dataset.i === String(i)));
+}
+document.querySelectorAll('.walk').forEach((walk) => {
+  walk.addEventListener('pointerover', (e) => { const t = e.target.closest('[data-i]'); if (t) focusPin(walk, t.dataset.i); });
+  walk.addEventListener('pointerleave', () => focusPin(walk, -1));
+  walk.addEventListener('click', (e) => {
+    const t = e.target.closest('[data-i]');
+    if (!t) return;
+    focusPin(walk, t.dataset.i);
+    if (t.classList.contains('pin') && matchMedia('(max-width: 1023px)').matches) {
+      walk.querySelector(`.notes li[data-i="${t.dataset.i}"]`)?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+  });
+});
+
+const tocLinks = [...document.querySelectorAll('#d-toc a')];
+const tocIo = new IntersectionObserver((entries) => entries.forEach((en) => {
+  if (!en.isIntersecting) return;
+  tocLinks.forEach((a) => a.setAttribute('aria-current', String(a.dataset.key === en.target.id)));
+  const c = tocLinks.find((a) => a.dataset.key === en.target.id);
+  if (c) c.parentElement.scrollTo({ left: c.offsetLeft - 24, behavior: 'smooth' });
+}), { rootMargin: '-30% 0px -60% 0px' });
+document.querySelectorAll('.sec').forEach((x) => tocIo.observe(x));
+</script>
+<script src="site.js?v=1798109854"></script>
+</body>
+</html>

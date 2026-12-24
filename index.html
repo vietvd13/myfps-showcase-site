@@ -1,0 +1,835 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="brand/app-icon.png?v=1798109854">
+<title>Toàn cảnh MyFPS</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="site.css?v=1798109854">
+<style>
+/* Layout: trang giới thiệu sản phẩm — mở đầu với bộ ba màn hình, lưới thẻ chức năng, thanh chọn chức năng dính,
+   rồi từng chức năng: mô tả + luồng, lưới màn hình. Ưu tiên điện thoại. Token ở site.css (lấy từ src/theme). */
+
+/* ── Mở đầu ── */
+.hero { position: relative; overflow: hidden; }
+.hero-in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); align-items: center; gap: 48px; padding-block: 72px 80px; }
+.hero-copy { display: grid; gap: 20px; justify-items: start; min-width: 0; }
+.hero-app { display: flex; align-items: center; gap: 14px; }
+.hero-app img { width: 56px; height: 56px; border-radius: 14px; box-shadow: var(--shadow-2); flex: none; }
+.hero-app span { font-size: 14px; color: var(--text-3); line-height: 20px; }
+.hero-app b { display: block; font-size: 17px; color: var(--text); }
+.hero h1 { margin: 0; font-size: clamp(34px, 5vw, 56px); line-height: 1.08; font-weight: 800; letter-spacing: -.025em; text-wrap: balance; }
+.hero h1 em { font-style: normal; color: var(--primary); }
+.hero p { margin: 0; font-size: 18px; line-height: 28px; color: var(--text-2); max-width: 46ch; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 4px; }
+.hero-note { font-size: 13px; line-height: 18px; color: var(--text-3); display: flex; gap: 8px; align-items: center; }
+
+.stage { position: relative; height: 560px; }
+.stage::before { content: ""; position: absolute; inset: 40px 0 20px; border-radius: 40px; background:
+  radial-gradient(120% 90% at 30% 10%, rgba(255, 255, 255, .35), transparent 60%),
+  linear-gradient(145deg, #FB923C 0%, #F97316 45%, #EA580C 100%); }
+.stage::after { content: ""; position: absolute; inset: 40px 0 20px; border-radius: 40px; background-image: radial-gradient(rgba(255, 255, 255, .22) 1.2px, transparent 1.3px); background-size: 18px 18px; mask-image: linear-gradient(180deg, #000, transparent 75%); -webkit-mask-image: linear-gradient(180deg, #000, transparent 75%); }
+.phone { position: absolute; z-index: 1; width: 230px; padding: 7px; border-radius: 40px; background: #1F1F22; box-shadow: inset 0 0 0 1.5px #44444C, 0 40px 70px -24px rgba(17, 24, 39, .5), 0 18px 30px -18px rgba(124, 45, 18, .35); }
+.phone::after { content: ""; position: absolute; top: 15px; left: 50%; width: 9px; height: 9px; margin-left: -4.5px; border-radius: 50%; background: #0B0B0C; }
+.phone img { display: block; width: 100%; aspect-ratio: 9 / 20; object-fit: cover; object-position: top; border-radius: 33px; background: #fff; }
+.phone.p1 { left: 50%; top: 0; translate: -50% 0; width: 262px; z-index: 2; }
+.phone.p2 { left: 4%; top: 70px; rotate: -6deg; transform: translateX(calc(var(--spread, 0) * -28px)) rotate(calc(var(--spread, 0) * -3deg)); }
+.phone.p3 { right: 4%; top: 70px; rotate: 6deg; transform: translateX(calc(var(--spread, 0) * 28px)) rotate(calc(var(--spread, 0) * 3deg)); }
+
+/* Thẻ giao diện trôi quanh điện thoại — dựng bằng token của app */
+.ui-card { position: absolute; z-index: 4; background: rgba(255, 255, 255, .94); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-radius: var(--r-lg); box-shadow: 0 18px 40px -14px rgba(17, 24, 39, .28), 0 0 0 1px rgba(17, 24, 39, .04); display: flex; align-items: center; gap: 12px; padding: 12px 14px; animation: pop-in .8s var(--ease-emph) backwards, float 5s ease-in-out infinite; }
+.ui-card small { display: block; font-size: 12px; line-height: 17px; color: var(--text-3); font-weight: 500; }
+.ui-card b { display: block; font-size: 14.5px; line-height: 20px; font-weight: 700; color: var(--text); white-space: nowrap; }
+.ui-ic { width: 36px; height: 36px; border-radius: 12px; background: var(--primary-muted); color: var(--primary); display: grid; place-items: center; flex: none; }
+.ui-ic svg { width: 18px; height: 18px; }
+.c1 { left: -6%; top: 18%; animation-delay: .9s, 1.7s; }
+.c2 { left: 2%; bottom: 12%; animation-delay: 1.05s, 2.2s; }
+.c2 .ui-time b { font-size: 16px; }
+.c2 .ui-main { min-width: 0; }
+.c3 { right: -4%; top: 40%; flex-direction: column; align-items: flex-start; gap: 4px; min-width: 150px; animation-delay: 1.2s, 2.7s; }
+.c3 .big { font-size: 30px; line-height: 36px; font-weight: 800; letter-spacing: -.6px; }
+.c3 .big i { font-style: normal; font-size: 14px; font-weight: 600; color: var(--text-3); margin-left: 2px; }
+.c3 .bar { width: 100%; height: 6px; border-radius: 999px; background: var(--surface-muted); overflow: hidden; }
+.c3 .bar i { display: block; width: 76%; height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--primary-light), var(--primary)); }
+
+/* Chuyển động phần mở đầu */
+.stage { perspective: 1400px; }
+.stage-tilt { position: absolute; inset: 0; transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .64s var(--ease-out); transform-style: preserve-3d; }
+.stage-float { position: absolute; inset: 0; animation: float 6s ease-in-out 1.4s infinite; }
+.stage-tilt::before, .stage-tilt::after { content: ""; position: absolute; inset: 40px 0 20px; border-radius: 40px; }
+.stage-tilt::before { background: radial-gradient(60% 55% at 50% 55%, rgba(251, 146, 60, .55), transparent 70%), radial-gradient(70% 60% at 85% 10%, rgba(200, 216, 231, .9), transparent 70%), linear-gradient(160deg, #FDE3CF 0%, #FFF4EB 60%, #F1F5F9 100%); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .7); animation: fade .64s var(--ease-out) backwards; }
+.stage-tilt::after { background-image: radial-gradient(rgba(234, 88, 12, .14) 1.2px, transparent 1.3px); background-size: 18px 18px; mask-image: linear-gradient(180deg, #000, transparent 75%); -webkit-mask-image: linear-gradient(180deg, #000, transparent 75%); }
+.stage::before, .stage::after { display: none; }
+.phone { animation: pop-in .9s var(--ease-emph) backwards; transition: transform .4s var(--ease-out); }
+.phone.p1 { animation-delay: .25s; }
+.phone.p2 { animation-delay: .45s; }
+.phone.p3 { animation-delay: .6s; }
+.hero-copy > * { animation: rise .64s var(--ease-out) backwards; }
+.hero-copy > :nth-child(2) { animation-delay: .08s; }
+.hero-copy > :nth-child(3) { animation-delay: .16s; }
+.hero-copy > :nth-child(4) { animation-delay: .24s; }
+.hero-copy > :nth-child(5) { animation-delay: .32s; }
+.hero h1 em { background: linear-gradient(100deg, #EA580C 0%, #F97316 35%, #FDBA74 50%, #F97316 65%, #EA580C 100%); background-size: 200% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: shine 6s linear 1.2s infinite; }
+dialog.viewer[open]::backdrop { animation: fade .24s var(--ease-out); }
+dialog.viewer[open] .v-stage img { animation: zoom-in .32s var(--ease-out); }
+dialog.viewer[open] .v-info { animation: sheet-in .32s var(--ease-out) .05s backwards; }
+@media (prefers-reduced-motion: reduce) { .stage-float, .phone, .ui-card, .hero-copy > *, .hero h1 em { animation: none; } .hero h1 em { color: var(--primary); background: none; } }
+
+/* ── Lưới chức năng ── */
+.features { padding-block: 24px 8px; }
+.features-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 16px; margin-bottom: 28px; }
+.features-head > div { min-width: 0; }
+.legend { display: flex; flex-wrap: wrap; gap: 8px; }
+.fgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+.fcard { display: grid; grid-template-rows: auto 1fr; background: var(--surface); border-radius: var(--r-lg); overflow: hidden; text-decoration: none; color: var(--text); box-shadow: var(--shadow-1); transition: box-shadow .24s var(--ease-out), transform .24s var(--ease-out); }
+.fcard:hover { box-shadow: var(--shadow-3); transform: translateY(-3px); }
+.fthumb { height: 148px; background: var(--surface-sunken); position: relative; overflow: hidden; }
+.fthumb img { position: absolute; left: 50%; top: 18px; translate: -50% 0; width: 62%; border-radius: 14px 14px 0 0; box-shadow: var(--shadow-2); }
+.fbody { padding: 16px 18px 18px; display: grid; gap: 8px; align-content: start; min-width: 0; }
+.fbody .row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px 8px; }
+.fbody h3 { margin: 0; font-size: 17px; line-height: 24px; font-weight: 700; }
+.fbody p { margin: 0; color: var(--text-2); font-size: 13.5px; line-height: 20px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.fbody .more { font-size: 13px; color: var(--primary-text); font-weight: 600; }
+
+/* ── Thanh chọn chức năng ── */
+.bar { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 60px); z-index: 40; margin-top: 64px; background: rgba(236, 238, 242, .92); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid rgba(17, 24, 39, .06); }
+.bar-in { display: flex; align-items: center; gap: 16px; padding-block: 10px; }
+.chips { flex: 1; min-width: 0; display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; mask-image: linear-gradient(90deg, #000 90%, transparent); -webkit-mask-image: linear-gradient(90deg, #000 90%, transparent); padding-right: 32px; }
+.chips::-webkit-scrollbar { display: none; }
+.chips a { flex: none; height: 34px; display: inline-flex; align-items: center; padding: 0 14px; border-radius: 999px; background: var(--surface); color: var(--text-2); text-decoration: none; font-size: 13.5px; box-shadow: inset 0 0 0 1px var(--border); }
+.chips a:hover { color: var(--text); }
+.chips a[aria-current="true"] { background: var(--primary-soft); color: var(--primary-text); font-weight: 600; box-shadow: inset 0 0 0 1px var(--primary); }
+.tools { display: flex; align-items: center; gap: 10px; flex: none; }
+.search { position: relative; display: block; }
+.search input { width: 220px; height: 40px; font: inherit; font-size: 16px; color: var(--text); background: var(--surface); border: 0; box-shadow: inset 0 0 0 1px var(--border); border-radius: var(--r-md); padding: 0 12px 0 36px; -webkit-appearance: none; appearance: none; }
+.search input::placeholder { color: var(--text-4); font-size: 14px; }
+.search input:focus { outline: none; box-shadow: inset 0 0 0 1.5px var(--primary); }
+.search svg { position: absolute; left: 12px; top: 50%; translate: 0 -50%; width: 16px; height: 16px; color: var(--text-4); pointer-events: none; }
+
+/* ── Từng chức năng ── */
+.module { padding-top: 72px; scroll-margin-top: 130px; }
+.mhead { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; }
+.mhead-copy { display: grid; gap: 10px; align-content: start; min-width: 0; max-width: 760px; }
+.meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 13px; color: var(--text-3); }
+.mhead h2 { margin: 0; font-size: 28px; line-height: 34px; font-weight: 800; letter-spacing: -.02em; }
+.mhead .desc { margin: 0; color: var(--text-2); font-size: 16px; line-height: 24px; }
+.notes { margin: 4px 0 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+.notes li { color: var(--text-2); font-size: 14.5px; line-height: 22px; }
+.flow { background: var(--surface); border-radius: var(--r-lg); box-shadow: var(--shadow-1); min-width: 0; }
+.flow-label { padding: 14px 18px 0; font-size: 12px; font-weight: 600; color: var(--text-3); }
+.flow-body { overflow-x: auto; padding: 6px 18px 18px; -webkit-overflow-scrolling: touch; }
+.flow-src { min-height: 60px; display: block; width: max-content; margin-inline: auto; white-space: pre; font-family: var(--mono); font-size: 12px; color: var(--text-4); }
+.flow-src svg { display: block; max-width: none !important; height: auto; }
+
+.frames { margin-top: 32px; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 36px 24px; }
+
+/* ── Giao diện nổi bật ── */
+.showcase { padding-block: 24px 40px; }
+.showcase-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 16px; margin-bottom: 24px; }
+.showcase-head > div { min-width: 0; }
+.arrows { display: flex; gap: 8px; }
+.arrows button { width: 44px; height: 44px; border-radius: 50%; border: 0; background: var(--surface); color: var(--text); box-shadow: var(--shadow-2); cursor: pointer; display: grid; place-items: center; transition: transform .18s var(--ease-out), color .18s var(--ease-out); }
+.arrows button:hover { color: var(--primary-text); }
+.arrows button:active { transform: scale(.94); }
+.arrows svg { width: 18px; height: 18px; }
+.rail { display: flex; gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; scrollbar-width: none; padding: 8px 4px 32px; margin-inline: -4px; scroll-padding-inline: 4px; -webkit-overflow-scrolling: touch; mask-image: linear-gradient(90deg, #000 0, #000 calc(100% - 64px), transparent); -webkit-mask-image: linear-gradient(90deg, #000 0, #000 calc(100% - 64px), transparent); }
+@media (max-width: 720px) { .rail { margin-right: calc(-1 * var(--gutter-r)); padding-right: var(--gutter-r); mask-image: none; -webkit-mask-image: none; } .rail a { width: 72vw; max-width: 300px; } }
+.rail::-webkit-scrollbar { display: none; }
+.rail a { flex: none; width: 300px; scroll-snap-align: start; border-radius: 28px; overflow: hidden; box-shadow: var(--shadow-3); transition: transform .32s var(--ease-out), box-shadow .32s var(--ease-out); }
+.rail a:hover { transform: translateY(-6px); box-shadow: var(--shadow-4); }
+.rail img { display: block; width: 100%; height: auto; aspect-ratio: 1290 / 2796; }
+.frame { margin: 0; display: grid; gap: 12px; align-content: start; min-width: 0; }
+.frame-open { all: unset; display: block; cursor: zoom-in; border-radius: var(--r-lg); overflow: hidden; background: var(--surface); box-shadow: var(--shadow-2); transition: box-shadow .24s var(--ease-out), transform .24s var(--ease-out); -webkit-tap-highlight-color: transparent; }
+.frame-open:hover { box-shadow: var(--shadow-4); transform: translateY(-4px); }
+.frame-open:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
+.frame-open img { display: block; width: 100%; height: auto; aspect-ratio: 9 / 20; object-fit: cover; object-position: top; }
+.frame figcaption { display: grid; gap: 6px; padding: 0 2px; min-width: 0; }
+.frame .t { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; min-width: 0; }
+.frame .t b { font-size: 14px; line-height: 20px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 100%; }
+.frame .t .mono { flex: none; font-size: 11px; color: var(--text-4); }
+.frame .pill { justify-self: start; height: 22px; font-size: 11.5px; padding: 0 8px; }
+
+.empty-search { margin-top: 72px; padding: 56px 24px; text-align: center; color: var(--text-3); background: var(--surface); border-radius: var(--r-lg); }
+.empty-search b { display: block; color: var(--text); font-size: 17px; margin-bottom: 6px; }
+
+/* ── Xem lớn ── */
+dialog.viewer { border: 0; padding: 0; margin: 0; width: 100vw; height: 100vh; height: 100dvh; max-width: 100vw; max-height: 100dvh; background: transparent; overscroll-behavior: contain; }
+dialog.viewer::backdrop { background: var(--scrim); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+.v { height: 100%; display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 28px; padding: 28px; padding-left: max(28px, env(safe-area-inset-left, 0px)); padding-right: max(28px, env(safe-area-inset-right, 0px)); }
+.v-stage { position: relative; display: grid; place-items: center; min-height: 0; }
+.v-stage img { max-height: calc(100dvh - 56px); max-width: 100%; width: auto; height: auto; border-radius: 28px; box-shadow: var(--shadow-4); background: #fff; user-select: none; -webkit-user-drag: none; }
+.v-arrow { position: absolute; top: 50%; translate: 0 -50%; width: 48px; height: 48px; border-radius: 50%; border: 0; background: var(--surface); color: var(--text); cursor: pointer; display: grid; place-items: center; box-shadow: var(--shadow-2); }
+.v-arrow:hover { color: var(--primary-text); }
+.v-arrow.prev { left: 0; } .v-arrow.next { right: 0; }
+.v-arrow svg { width: 18px; height: 18px; }
+.v-info { align-self: center; max-height: calc(100dvh - 56px); overflow-y: auto; background: var(--surface); border-radius: var(--r-xl); padding: 22px; display: flex; flex-direction: column; gap: 12px; box-shadow: var(--shadow-4); }
+.v-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.v-mod { font-size: 13px; color: var(--text-3); }
+.v-close { border: 0; background: var(--surface-muted); width: 36px; height: 36px; border-radius: 50%; cursor: pointer; display: grid; place-items: center; color: var(--text-2); flex: none; }
+.v-close:hover { color: var(--text); }
+.v-close svg { width: 16px; height: 16px; }
+.v-info h3 { margin: 0; font-size: 22px; line-height: 28px; font-weight: 700; letter-spacing: -.01em; }
+.v-meta { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.v-code { font-family: var(--mono); font-size: 12px; color: var(--primary-text); background: var(--primary-soft); border-radius: 6px; padding: 3px 7px; }
+.v-info p { margin: 0; color: var(--text-2); font-size: 14.5px; line-height: 22px; }
+.v-thumbs { display: flex; gap: 6px; overflow-x: auto; padding: 2px 2px 6px; }
+.v-thumbs button { all: unset; flex: none; width: 40px; border-radius: 8px; overflow: hidden; cursor: pointer; box-shadow: 0 0 0 1px var(--border); opacity: .55; }
+.v-thumbs button[aria-current="true"] { box-shadow: 0 0 0 2px var(--primary); opacity: 1; }
+.v-thumbs img { display: block; width: 100%; aspect-ratio: 9 / 20; object-fit: cover; object-position: top; }
+.v-actions { display: grid; gap: 8px; margin-top: 4px; }
+.v-actions .btn { height: 44px; font-size: 14px; }
+.v-nav { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.v-count { font-size: 12px; color: var(--text-3); text-align: center; }
+
+/* ── Responsive (ưu tiên điện thoại) ── */
+@media (max-width: 1023px) {
+  .hero-in { grid-template-columns: minmax(0, 1fr); gap: 40px; padding-block: 48px 56px; }
+  .stage { height: 500px; max-width: 620px; width: 100%; margin: 0 auto; }
+  .mhead { grid-template-columns: minmax(0, 1fr); }
+  .search input { width: 180px; }
+}
+@media (max-width: 860px) {
+  .tools .seg { display: none; }
+  .v { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; gap: 12px; padding: 12px 12px 0; }
+  .v-stage { padding-top: env(safe-area-inset-top, 0px); }
+  .v-stage img { max-height: calc(100dvh - 300px); border-radius: 22px; }
+  .v-arrow, .v-thumbs { display: none; }
+  .v-info { align-self: end; max-height: 290px; margin: 0 -12px; padding: 18px 20px max(16px, env(safe-area-inset-bottom, 0px)); padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); gap: 8px; border-radius: var(--r-xl) var(--r-xl) 0 0; }
+  .v-info h3 { font-size: 18px; line-height: 24px; }
+  .v-info p { font-size: 14px; line-height: 21px; }
+}
+@media (max-width: 720px) {
+  .bar { top: calc(env(safe-area-inset-top, 0px) + 56px); margin-top: 48px; }
+  .bar-in { flex-direction: column; align-items: stretch; gap: 10px; }
+  .tools { order: -1; }
+  .search { flex: 1; }
+  .search input { width: 100%; }
+  .chips { margin-right: calc(-1 * var(--gutter-r)); }
+  .module { padding-top: 56px; scroll-margin-top: 170px; }
+}
+@media (max-width: 560px) {
+  .hero-in { padding-block: 32px 40px; gap: 32px; }
+  .hero-app img { width: 48px; height: 48px; }
+  .hero p { font-size: 16px; line-height: 24px; }
+  .hero-actions { width: 100%; display: grid; grid-template-columns: 1fr 1fr; }
+  .hero-actions .btn { padding: 0 12px; font-size: 14.5px; }
+  .stage { height: 470px; }
+  .phone { width: 160px; padding: 5px; border-radius: 28px; }
+  .phone img { border-radius: 21px; }
+  .phone::after { top: 10px; width: 6px; height: 6px; margin-left: -3px; }
+  .phone.p1 { width: 200px; }
+  .ui-card { padding: 8px 10px; gap: 8px; border-radius: var(--r-md); }
+  .ui-card b { font-size: 12.5px; line-height: 17px; }
+  .ui-card small { font-size: 10.5px; line-height: 14px; }
+  .ui-ic { width: 28px; height: 28px; border-radius: 9px; }
+  .ui-ic svg { width: 15px; height: 15px; }
+  .c1 { left: 0; top: 6%; }
+  .c2 { left: 0; right: 0; margin-inline: auto; width: max-content; bottom: 4%; }
+  .c2 .ui-time b { font-size: 13px; }
+  .c2 .pill { height: 20px; font-size: 10.5px; padding: 0 7px; }
+  .c3 { right: 0; top: 34%; min-width: 0; padding: 8px 12px; }
+  .c3 .big { font-size: 22px; line-height: 26px; }
+  .c3 .bar { width: 90px; }
+  .phone.p2 { left: -2%; top: 72px; } .phone.p3 { right: -2%; top: 72px; }
+  .stage-tilt::before, .stage-tilt::after { inset: 36px 0 12px; border-radius: 28px; }
+  .features-head { margin-bottom: 20px; }
+  .fgrid { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .fcard { grid-template-rows: none; grid-template-columns: 92px minmax(0, 1fr); }
+  .fcard:hover { transform: none; }
+  .fthumb { height: auto; min-height: 112px; }
+  .fthumb img { top: 12px; width: 70%; border-radius: 8px 8px 0 0; }
+  .fbody { padding: 12px 14px; gap: 4px; }
+  .fbody h3 { font-size: 15.5px; line-height: 22px; }
+  .fbody p { font-size: 13px; line-height: 19px; }
+  .fbody .pill { height: 20px; font-size: 11px; padding: 0 7px; }
+  .frames { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 12px; margin-top: 24px; }
+  .frame-open { border-radius: var(--r-md); }
+  .frame-open:hover { transform: none; }
+  .frame .t { flex-direction: column; gap: 0; }
+  .frame .t b { font-size: 13.5px; }
+  .mhead h2 { font-size: 24px; line-height: 30px; }
+  .mhead .desc { font-size: 15px; line-height: 22px; }
+  .flow-body { padding-left: 12px; padding-right: 12px; }
+}
+.group-label { margin: 32px 0 14px; font-size: 18px; line-height: 26px; font-weight: 700; }
+.features-head + .group-label { margin-top: 0; }
+.soon { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+.soon > div { padding: 16px 18px; border-radius: var(--r-lg); border: 1px dashed var(--border-strong); }
+.soon p { margin: 4px 0 0; font-size: 14px; line-height: 21px; color: var(--text-2); }
+</style>
+<style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+</head>
+<body>
+
+<header class="topnav">
+  <div class="container topnav-in">
+    <a class="logo" href="./"><img src="brand/app-icon.png?v=1798109854" alt="" width="30" height="30"><span>MyFPS</span></a>
+    <nav class="tabs" aria-label="Trang">
+      <a href="./" aria-current="page">Màn hình</a>
+      <a href="design.html">Thiết kế</a>
+      <a href="tokens.html">Design token</a>
+      <a href="store.html">Store</a>
+    </nav>
+    <span class="spacer"></span>
+    <img class="org" src="brand/logo.png?v=1798109854" alt="FPT Polyschool" width="67" height="26">
+  </div>
+</header>
+
+<section class="hero">
+  <div class="container hero-in">
+    <div class="hero-copy">
+      <div class="hero-app"><img src="brand/app-icon.png?v=1798109854" alt="" width="56" height="56"><span><b>MyFPS</b>Sinh viên &amp; Phụ huynh FPT Polytechnic School</span></div>
+      <h1>Mọi việc học tập, <em>gói gọn trong một ứng dụng.</em></h1>
+      <p>Lịch học, điểm danh, kết quả học tập và học phí cho sinh viên, và cho phụ huynh cùng theo dõi. Trang này tổng hợp các màn hình của ứng dụng theo từng vai trò, kèm luồng thao tác và ghi chú.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="design.html">Thuyết minh thiết kế</a>
+        <a class="btn btn-ghost" href="#chuc-nang">Xem chức năng</a>
+      </div>
+      <span class="hero-note">Ảnh chụp dùng dữ liệu minh họa, không chứa thông tin sinh viên thật.</span>
+    </div>
+    <div class="stage" id="stage" aria-hidden="true">
+      <div class="stage-tilt"><div class="stage-float">
+        <div class="phone p2"><img src="img/grades.jpg?v=1798109854" alt=""></div>
+        <div class="phone p3"><img src="img/finance.jpg?v=1798109854" alt=""></div>
+        <div class="phone p1"><img src="img/schedule-today.jpg?v=1798109854" alt=""></div>
+        <div class="ui-card c1"><span class="ui-ic"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10" cy="10" r="7"/><path d="M10 6v4l2.5 2"/></svg></span><span><small>Tiếp theo</small><b>Bắt đầu sau 32 phút</b></span></div>
+        <div class="ui-card c2"><span class="ui-time"><b>09:25</b><small>11:25</small></span><span class="ui-main"><b>Thiết kế giao diện</b><small>MOB1014 · P.301</small></span><span class="pill live">Có mặt</span></div>
+        <div class="ui-card c3"><small>Điểm TB thang 10</small><b class="big">7.60<i>/10</i></b><span class="bar"><i></i></span></div>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<section class="showcase" aria-labelledby="showcase-title">
+  <div class="container showcase-head">
+    <div>
+      <h2 class="section-title" id="showcase-title">Giao diện nổi bật</h2>
+      <p class="section-lede">Những màn hình được dùng nhiều nhất. Vuốt ngang để xem, chạm vào ảnh để mở chức năng.</p>
+    </div>
+    <div class="arrows"><button type="button" id="rail-prev" aria-label="Ảnh trước"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m12 4-6 6 6 6"/></svg></button><button type="button" id="rail-next" aria-label="Ảnh sau"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m8 4 6 6-6 6"/></svg></button></div>
+  </div>
+  <div class="container"><div class="rail" id="rail">
+    <a href="#lich-hoc"><img src="img/schedule-today.jpg?v=1798109854" alt="Lịch hôm nay" width="540" height="1200" loading="lazy"></a>
+    <a href="#hoc-tap"><img src="img/grades.jpg?v=1798109854" alt="Bảng điểm" width="540" height="1200" loading="lazy"></a>
+    <a href="#diem-danh"><img src="img/attendance.jpg?v=1798109854" alt="Điểm danh theo môn" width="540" height="1200" loading="lazy"></a>
+    <a href="#hoc-phi"><img src="img/finance.jpg?v=1798109854" alt="Học phí" width="540" height="1200" loading="lazy"></a>
+    <a href="#ph-chon-con"><img src="img/parent-home.jpg?v=1798109854" alt="Trang chủ phụ huynh" width="540" height="1200" loading="lazy"></a>
+    <a href="#bang-tin"><img src="img/news.jpg?v=1798109854" alt="Bảng tin" width="540" height="1200" loading="lazy"></a>
+  </div></div>
+</section>
+
+<section class="container" style="padding-block: 32px 24px" aria-labelledby="clips-title">
+  <div class="showcase-head"><div>
+    <h2 class="section-title" id="clips-title">Ứng dụng khi hoạt động</h2>
+    <p class="section-lede">Ghi lại thao tác thật trên giao diện ứng dụng: chuyển màn, bảng trượt từ dưới lên và phản hồi khi chạm.</p>
+  </div></div>
+    <div class="clips">
+      <div class="clip"><div class="clip-phone"><video data-src="video/lich.mp4" poster="img/schedule-today.jpg?v=1798109854" muted loop playsinline preload="none" aria-label="Video thao tác lịch học"></video></div><div><b>Lịch học</b><p>Chuyển giữa Hôm nay, Theo tuần, Theo khoảng và mở chi tiết buổi học.</p></div></div>
+      <div class="clip"><div class="clip-phone"><video data-src="video/hoc-tap.mp4" poster="img/grades.jpg?v=1798109854" muted loop playsinline preload="none" aria-label="Video thao tác bảng điểm"></video></div><div><b>Học tập</b><p>Cuộn bảng điểm, sang Lịch sử học và xem đầu điểm của một môn.</p></div></div>
+      <div class="clip"><div class="clip-phone"><video data-src="video/hoc-phi.mp4" poster="img/finance.jpg?v=1798109854" muted loop playsinline preload="none" aria-label="Video thao tác học phí"></video></div><div><b>Học phí</b><p>Ẩn và hiện số dư, xem lịch sử giao dịch và chi tiết một giao dịch.</p></div></div>
+      <div class="clip"><div class="clip-phone"><video data-src="video/bang-tin.mp4" poster="img/news.jpg?v=1798109854" muted loop playsinline preload="none" aria-label="Video thao tác bảng tin"></video></div><div><b>Bảng tin</b><p>Đổi giữa ba nhóm tin và mở một bài viết.</p></div></div>
+    </div>
+</section>
+
+<section class="features container" id="chuc-nang" aria-labelledby="features-title">
+  <div class="features-head">
+    <div>
+      <h2 class="section-title" id="features-title">Các chức năng</h2>
+      <p class="section-lede">Chọn một chức năng để xem màn hình. Khi góp ý, vui lòng ghi mã màn hình (ví dụ <b class="mono">LH-03</b>) hoặc gửi đường dẫn của màn hình đó.</p>
+    </div>
+    <div class="legend"><span class="pill live">Đã hoạt động</span><span class="pill part">Hoạt động một phần</span></div>
+  </div>
+  <h3 class="group-label">Sinh viên</h3>
+  <div class="fgrid" id="fgrid-sv"></div>
+  <h3 class="group-label">Phụ huynh</h3>
+  <div class="fgrid" id="fgrid-ph"></div>
+  <h3 class="group-label">Sắp có</h3>
+  <div class="soon">
+    <div><b>Dịch vụ trực tuyến</b><p>Đăng ký và theo dõi các dịch vụ sinh viên ngay trên ứng dụng.</p></div>
+    <div><b>Điểm rèn luyện</b><p>Điểm rèn luyện và xếp loại theo từng học kỳ.</p></div>
+  </div>
+</section>
+
+<div class="bar">
+  <div class="container bar-in">
+    <nav class="chips" id="chips" aria-label="Chức năng"></nav>
+    <div class="tools">
+      <label class="search"><span class="sr">Tìm màn hình</span>
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="9" r="6"/><path d="m14 14 4 4"/></svg>
+        <input id="q" type="search" placeholder="Tìm tên hoặc mã màn hình" autocomplete="off" enterkeyhint="search">
+      </label>
+      <div class="seg" role="group" aria-label="Lọc theo loại">
+        <button data-f="all" aria-pressed="true">Tất cả</button>
+        <button data-f="main" aria-pressed="false">Màn chính</button>
+        <button data-f="states" aria-pressed="false">Trạng thái</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<main class="container">
+  <div id="modules"></div>
+  <div class="empty-search" id="empty" hidden></div>
+</main>
+
+<footer class="site-foot">
+  <div class="container foot-in">
+    <div class="foot-brand"><img src="brand/app-icon.png?v=1798109854" alt="" width="44" height="44"><div><b>MyFPS</b><span>Sinh viên &amp; Phụ huynh FPT Polytechnic School</span></div></div>
+    <nav class="foot-nav" aria-label="Các trang"><a href="./" aria-current="page">Màn hình</a><a href="design.html">Thiết kế</a><a href="tokens.html">Design token</a><a href="store.html">Store</a></nav>
+    <img class="foot-org" src="brand/logo.png?v=1798109854" alt="FPT Polyschool" width="90" height="35">
+  </div>
+  <div class="container foot-note"><p>Ảnh chụp trên Android từ bản ứng dụng đang phát triển, dùng dữ liệu minh họa.</p><p>© 2026 FPT Polytechnic School</p></div>
+</footer>
+
+<dialog class="viewer" id="viewer" aria-labelledby="v-title">
+  <div class="v">
+    <div class="v-stage" id="v-stage">
+      <button class="v-arrow prev" id="v-prev" aria-label="Màn hình trước"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m12 4-6 6 6 6"/></svg></button>
+      <img id="v-img" alt="">
+      <button class="v-arrow next" id="v-next" aria-label="Màn hình sau"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m8 4 6 6-6 6"/></svg></button>
+    </div>
+    <div class="v-info">
+      <div class="v-top">
+        <span class="v-mod" id="v-mod"></span>
+        <button class="v-close" id="v-close" aria-label="Đóng"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m5 5 10 10M15 5 5 15"/></svg></button>
+      </div>
+      <h3 id="v-title"></h3>
+      <div class="v-meta"><span class="v-code" id="v-code"></span><span id="v-kind"></span></div>
+      <p id="v-note"></p>
+      <div class="v-thumbs" id="v-thumbs" aria-label="Các màn hình cùng chức năng"></div>
+      <div class="v-actions">
+        <button class="btn btn-primary" id="v-copy">Sao chép đường dẫn</button>
+        <div class="v-nav"><button class="btn btn-ghost" id="v-prev-m">Màn trước</button><button class="btn btn-ghost" id="v-next-m">Màn sau</button></div>
+        <span class="v-count" id="v-count"></span>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<script src="vendor/mermaid-10.9.1.min.js?v=1798109854"></script>
+<script>
+const KIND = { main: 'Màn chính', action: 'Thao tác', loading: 'Đang tải', empty: 'Không có dữ liệu', error: 'Lỗi', dev: 'Sắp ra mắt' };
+const STATUS = { live: 'Đã hoạt động', part: 'Hoạt động một phần' };
+const ROLE = { sv: 'Sinh viên', ph: 'Phụ huynh' };
+
+const MODULES = [
+  { key: 'dang-nhap', role: 'sv', code: 'DN', name: 'Đăng nhập', fn: '1', status: 'live',
+    desc: 'Lần đầu mở ứng dụng, người dùng chọn vai trò Sinh viên hoặc Phụ huynh. Sinh viên đăng nhập bằng tài khoản FE ID.',
+    notes: ['Ứng dụng ghi nhớ vai trò đã chọn cho những lần mở sau.', 'Đăng nhập bằng Email FPT đã có giao diện, hiện thông báo “sắp ra mắt”.'],
+    flow: `flowchart LR
+  A["Chọn vai trò"] -->|Sinh viên| B["Đăng nhập sinh viên"]
+  A -->|Phụ huynh| C["Đăng nhập phụ huynh"]
+  B -->|FE ID| D["Trang đăng nhập FE ID"] --> E["Trang chủ"]
+  B -->|Email FPT| X["Sắp ra mắt"]
+  B -.-> H["Hỗ trợ đăng nhập"]`,
+    shots: [
+      ['login', 'Chọn vai trò', 'main', 'Hai thẻ Sinh viên và Phụ huynh, mỗi thẻ nói rõ cách đăng nhập.'],
+      ['login-student', 'Đăng nhập sinh viên', 'main', 'Nút chính “Đăng nhập bằng FE ID”. Nút “Đổi vai trò” ở góc trên để chọn lại vai trò.'],
+      ['login-email', 'Đăng nhập bằng Email FPT', 'dev', 'Tính năng sắp ra mắt. Ứng dụng hướng dẫn sinh viên đăng nhập bằng FE ID.'],
+      ['login-switch-role', 'Đổi vai trò', 'action', ''],
+      ['login-hotline', 'Hỗ trợ đăng nhập', 'action', 'Danh sách hotline theo từng cơ sở, có ô tìm cơ sở. Chạm vào số để gọi.'],
+      ['login-error', 'Đăng nhập không thành công', 'error', 'Thông báo kèm mã lỗi để bộ phận hỗ trợ tra cứu.'],
+    ] },
+  { key: 'popup', role: 'sv', code: 'QT', name: 'Thông báo quan trọng', fn: '4', status: 'live',
+    desc: 'Khi nhà trường có thông báo quan trọng đang còn hiệu lực, ứng dụng hiển thị ngay sau khi vào, tối đa một lần mỗi ngày.',
+    notes: ['Nội dung do nhà trường soạn trên trang quản trị.', 'Phụ huynh có nhiều con sẽ thấy thông báo của từng con.'],
+    flow: `flowchart LR
+  A["Mở ứng dụng"] --> B{"Có thông báo?"}
+  B -->|Có| C["Danh sách"] --> D["Chi tiết"]
+  C -->|Đóng| E["Trang chủ"]
+  B -->|Không| E`,
+    shots: [
+      ['popup-list', 'Danh sách thông báo quan trọng', 'main', 'Chạm vào từng thông báo để xem chi tiết.'],
+      ['popup-detail', 'Chi tiết thông báo', 'main', 'Nội dung có định dạng do nhà trường soạn thảo.'],
+      ['push-permission-prompt', 'Đề nghị bật thông báo đẩy', 'action', 'Ứng dụng giải thích lợi ích trước khi hệ điều hành xin quyền.'],
+    ] },
+  { key: 'trang-chu', role: 'sv', code: 'TC', name: 'Trang chủ', fn: '', status: 'live',
+    desc: 'Lời chào theo buổi trong ngày, lịch học sắp tới, các mục truy cập nhanh và bảng tin nhà trường.',
+    notes: ['Lịch học sắp tới lấy trực tiếp từ thời khóa biểu của sinh viên.', 'Chạm vào mục chưa phát hành, ứng dụng báo “Tính năng đang phát triển”.'],
+    flow: null,
+    shots: [
+      ['home', 'Trang chủ', 'main', 'Lời chào, chuông thông báo, buổi học tiếp theo và lưới truy cập nhanh.'],
+      ['home-2', 'Trang chủ (phần dưới)', 'main', 'Bảng tin chia theo nhóm, có liên kết “Xem tất cả”.'],
+      ['home-coming-soon', 'Mục chưa phát hành', 'dev', 'Thông báo hiện khi chạm vào Dịch vụ trực tuyến hoặc Điểm rèn luyện.'],
+    ] },
+  { key: 'thong-bao', role: 'sv', code: 'TB', name: 'Thông báo', fn: '21, 22, 26', status: 'part',
+    desc: 'Hộp thư thông báo mở từ biểu tượng chuông ở đầu màn hình. Có thể lọc Tất cả hoặc Chưa đọc và chạm để xem chi tiết.',
+    notes: ['Mở chi tiết là thông báo tự chuyển sang đã đọc.', 'Ứng dụng đã sẵn sàng nhận thông báo đẩy; thông báo sẽ được gửi khi hệ thống gửi đi vào hoạt động.'],
+    flow: `flowchart LR
+  A["Chuông thông báo"] --> B["Hộp thư"] --> C["Chi tiết"]
+  P["Thông báo đẩy"] -->|Chạm| D["Màn hình liên quan"]`,
+    shots: [
+      ['notifications', 'Hộp thư thông báo', 'main', 'Thông báo nhóm theo ngày, có dấu đánh dấu mục chưa đọc và nhãn “Quan trọng”.'],
+      ['notifications-unread', 'Lọc thông báo chưa đọc', 'action', ''],
+      ['notification-detail', 'Chi tiết thông báo', 'action', ''],
+      ['notifications-empty', 'Chưa có thông báo', 'empty', ''],
+      ['notifications-error', 'Không tải được thông báo', 'error', ''],
+    ] },
+  { key: 'lich-hoc', role: 'sv', code: 'LH', name: 'Lịch học', fn: '5–6', status: 'live',
+    desc: 'Lịch học và lịch thi với ba cách xem: Hôm nay, Theo tuần và Theo khoảng thời gian. Có thể lọc theo loại lịch, theo lớp và tìm kiếm.',
+    notes: ['Mỗi buổi học hiển thị trạng thái điểm danh.', 'Chế độ Theo khoảng cho phép chọn tối đa 31 ngày.', 'Lịch Hôm nay và Theo tuần được lưu trên máy, mất mạng vẫn xem được.'],
+    flow: `flowchart LR
+  A["Hôm nay"] <--> B["Theo tuần"] <--> C["Theo khoảng"]
+  C --> G["Chọn khoảng ngày"]
+  A & B & C --> D["Chi tiết buổi"]
+  A & B & C --> E["Lọc theo lớp"] & F["Tìm kiếm"]`,
+    shots: [
+      ['schedule-today', 'Lịch hôm nay', 'main', 'Thẻ “Tiếp theo” cho biết buổi học kế tiếp; bên dưới là các buổi trong ngày.'],
+      ['schedule-lesson-detail', 'Chi tiết buổi học', 'action', 'Ngày, ca, giờ học, phòng, giảng viên, đường dẫn học trực tuyến và nội dung buổi học.'],
+      ['schedule-lesson-attended', 'Buổi học đã điểm danh', 'action', 'Nhãn “Có mặt” cập nhật theo kết quả điểm danh.'],
+      ['schedule-week', 'Lịch theo tuần', 'main', 'Dấu chấm dưới ngày cho biết ngày đó có lịch.'],
+      ['schedule-range', 'Lịch theo khoảng thời gian', 'main', 'Lịch được nhóm theo ngày.'],
+      ['schedule-range-picker', 'Chọn khoảng thời gian', 'action', 'Chọn ngày bắt đầu, sau đó chọn ngày kết thúc.'],
+      ['schedule-range-exams', 'Chỉ xem lịch thi', 'action', ''],
+      ['schedule-exam-detail', 'Chi tiết buổi thi', 'action', 'Hình thức thi, phòng, ca thi và ghi chú.'],
+      ['schedule-filter', 'Lọc theo lớp', 'action', ''],
+      ['schedule-search', 'Tìm kiếm lịch', 'action', ''],
+      ['schedule-loading', 'Đang tải lịch', 'loading', ''],
+      ['schedule-empty', 'Không có lịch', 'empty', ''],
+      ['schedule-error', 'Không tải được lịch', 'error', 'Có nút “Thử lại” và mã lỗi.'],
+    ] },
+  { key: 'hoc-tap', role: 'sv', code: 'HT', name: 'Học tập', fn: '7–8', status: 'part',
+    desc: 'Gồm ba tab: Tổng hợp (bảng điểm theo khung chương trình), Lịch sử học (từng lượt học kèm đầu điểm) và VHPT (văn hóa phổ thông).',
+    notes: ['Tab Tổng hợp và Lịch sử học đã hoạt động.', 'Tab VHPT đang hoàn thiện định dạng dữ liệu.', 'Giáo dục thể chất, Giáo dục quốc phòng và Thực tập tốt nghiệp không tính vào điểm trung bình.'],
+    flow: `flowchart LR
+  A["Tổng hợp"] <--> B["Lịch sử học"] <--> C["VHPT"]
+  A --> D["Chi tiết môn"]
+  A & B --> E["Chọn học kỳ"]
+  B --> F["Đầu điểm từng lượt học"]
+  C --> G["Chi tiết môn VHPT"]`,
+    shots: [
+      ['grades', 'Tổng hợp', 'main', 'Điểm trung bình thang 10 và thang 4, số tín chỉ tích lũy, số môn theo từng trạng thái.'],
+      ['grades-2', 'Danh sách môn học', 'main', 'Mỗi môn hiển thị điểm, số tín chỉ, kỳ học và trạng thái.'],
+      ['grades-subject-detail', 'Chi tiết môn học', 'action', ''],
+      ['grades-term-picker', 'Chọn học kỳ', 'action', ''],
+      ['grades-history', 'Lịch sử học', 'main', 'Từng lượt học theo lớp và học kỳ, bao gồm cả các lượt học lại.'],
+      ['grades-history-detail', 'Đầu điểm của một lượt học', 'action', 'Tên đầu điểm, trọng số và điểm.'],
+      ['grades-vhpt', 'Văn hóa phổ thông', 'main', ''],
+      ['grades-vhpt-detail', 'Chi tiết môn VHPT', 'action', 'Bảng điểm vuốt ngang, kèm chú thích các từ viết tắt.'],
+      ['grades-loading', 'Đang tải bảng điểm', 'loading', ''],
+      ['grades-empty', 'Chưa có điểm', 'empty', ''],
+      ['grades-error', 'Không tải được bảng điểm', 'error', 'Có nút “Thử lại” và mã lỗi.'],
+    ] },
+  { key: 'diem-danh', role: 'sv', code: 'DD', name: 'Điểm danh', fn: '', status: 'live',
+    desc: 'Số buổi vắng và tỉ lệ vắng theo từng môn trong học kỳ. Chạm vào môn để xem từng buổi.',
+    notes: ['Chọn được học kỳ để xem lại các kỳ trước.'],
+    flow: `flowchart LR
+  A["Chọn học kỳ"] --> B["Danh sách môn"] --> C["Điểm danh từng buổi"]`,
+    shots: [
+      ['attendance', 'Điểm danh theo môn', 'main', 'Phần đầu tổng hợp buổi vắng, số môn có vắng và số buổi đã học.'],
+      ['attendance-detail', 'Điểm danh từng buổi', 'action', 'Trạng thái từng buổi: Có mặt, Vắng, Chưa điểm danh, Chưa diễn ra.'],
+      ['attendance-term-picker', 'Chọn học kỳ', 'action', ''],
+      ['attendance-loading', 'Đang tải điểm danh', 'loading', ''],
+      ['attendance-empty', 'Chưa có môn học', 'empty', ''],
+      ['attendance-error', 'Không tải được điểm danh', 'error', ''],
+    ] },
+  { key: 'hoc-phi', role: 'sv', code: 'HP', name: 'Học phí', fn: '20', status: 'part',
+    desc: 'Số dư ví, các khoản cần nộp và lịch sử giao dịch.',
+    notes: ['Khoản phí dịch vụ có mã QR thanh toán và lựa chọn trả góp qua FPT Pay.', 'Học phí dự thu chưa có mã QR, sẽ được bổ sung.', 'Mã QR trong ảnh là mã minh họa, không dùng để chuyển tiền.'],
+    flow: `flowchart LR
+  A["Học phí"] --> B["Công nợ"] & C["Lịch sử giao dịch"]
+  B --> D["Mã QR thanh toán"] & E["Trả góp FPT Pay"]
+  C --> G["Chi tiết giao dịch"]`,
+    shots: [
+      ['finance', 'Tổng quan ví', 'main', 'Số dư khả dụng (có thể ẩn/hiện), chia theo từng ví, và các khoản cần nộp.'],
+      ['finance-pay', 'Mã QR thanh toán', 'action', 'Mở bằng ứng dụng ngân hàng, hoặc lưu mã về máy.'],
+      ['finance-pre', 'Học phí dự thu', 'action', 'Khoản dự thu có thông tin chi tiết, chưa có mã QR.'],
+      ['finance-history', 'Lịch sử giao dịch', 'main', 'Lọc theo Nạp tiền hoặc Trừ tiền, nhóm theo tháng.'],
+      ['finance-transaction-detail', 'Chi tiết giao dịch', 'action', 'Loại giao dịch, thời gian, học kỳ và số dư sau giao dịch.'],
+      ['finance-loading', 'Đang tải học phí', 'loading', ''],
+      ['finance-empty', 'Không có khoản cần nộp', 'empty', ''],
+      ['finance-error', 'Không tải được học phí', 'error', ''],
+      ['finance-pay-error', 'Không lấy được mã QR', 'error', ''],
+    ] },
+  { key: 'bang-tin', role: 'sv', code: 'BT', name: 'Bảng tin', fn: '4', status: 'live',
+    desc: 'Tin tức của nhà trường, chia thành ba nhóm: Học tập, Hoạt động, Học phí. Bài được ghim có biểu tượng huy chương.',
+    notes: ['Bài viết do nhà trường đăng trên trang quản trị.', 'Chấm cam đánh dấu bài chưa đọc.'],
+    flow: null,
+    shots: [
+      ['news', 'Nhóm Học tập', 'main', ''],
+      ['news-activity', 'Nhóm Hoạt động', 'main', ''],
+      ['news-fee', 'Nhóm Học phí', 'main', ''],
+      ['news-detail', 'Chi tiết bài viết', 'action', ''],
+      ['news-loading', 'Đang tải bảng tin', 'loading', ''],
+      ['news-empty', 'Chưa có tin', 'empty', ''],
+      ['news-error', 'Không tải được bảng tin', 'error', ''],
+    ] },
+  { key: 'ho-tro', role: 'sv', code: 'HO', name: 'Trung tâm hỗ trợ', fn: '25', status: 'live',
+    desc: 'Câu hỏi thường gặp chia theo phòng ban, có tìm kiếm và hotline của cơ sở.',
+    notes: ['Số hotline trong ảnh là số minh họa.'],
+    flow: null,
+    shots: [
+      ['support', 'Trung tâm hỗ trợ', 'main', 'Ô tìm kiếm, danh mục theo phòng ban và các câu hỏi thường gặp.'],
+      ['support-2', 'Hotline cơ sở', 'main', ''],
+      ['support-category', 'Câu hỏi theo phòng ban', 'action', ''],
+      ['support-article', 'Câu trả lời', 'action', 'Kèm các bài liên quan.'],
+      ['support-search', 'Tìm kiếm câu hỏi', 'action', ''],
+    ] },
+  { key: 'ca-nhan', role: 'sv', code: 'CA', name: 'Cá nhân', fn: '23', status: 'part',
+    desc: 'Hồ sơ sinh viên: thông tin học tập, thông tin cá nhân, địa chỉ, giấy tờ tùy thân và nút đăng xuất.',
+    notes: ['Số giấy tờ tùy thân được ẩn một phần, chạm biểu tượng con mắt để xem đầy đủ.', 'Một số thông tin đang được bổ sung dữ liệu; khi chưa có, ứng dụng hiển thị dấu gạch ngang.'],
+    flow: null,
+    shots: [
+      ['account', 'Hồ sơ sinh viên', 'main', 'Ảnh đại diện, họ tên, mã sinh viên (chạm để sao chép) và khóa.'],
+      ['account-2', 'Hồ sơ sinh viên (phần dưới)', 'main', 'Địa chỉ, giấy tờ tùy thân và nút Đăng xuất.'],
+      ['account-logout-confirm', 'Xác nhận đăng xuất', 'action', ''],
+      ['account-error', 'Không tải được hồ sơ', 'error', ''],
+    ] },
+  { key: 'ph-dang-nhap', role: 'ph', code: 'PD', name: 'Đăng nhập phụ huynh', fn: '2', status: 'live',
+    desc: 'Phụ huynh đăng nhập bằng số điện thoại đã đăng ký với nhà trường và mật khẩu, sau đó nhập mã xác thực gửi qua email.',
+    notes: ['Tài khoản chưa có email sẽ được mời thêm email để nhận mã.', 'Mục “Lấy mật khẩu” hướng dẫn soạn tin nhắn để nhận mật khẩu, dùng cho cả lần đầu và khi quên.'],
+    flow: `flowchart LR
+  A["Số điện thoại và mật khẩu"] --> B{"Đã có email?"}
+  B -->|Có| C["Nhập mã xác thực"]
+  B -->|Chưa| D["Thêm email"] --> C
+  C --> E["Chọn hồ sơ con"] --> F["Trang chủ"]
+  A -.-> G["Lấy mật khẩu"]`,
+    shots: [
+      ['parent-login', 'Đăng nhập phụ huynh', 'main', 'Số điện thoại và mật khẩu, có nút hiện hoặc ẩn mật khẩu.'],
+      ['parent-login-validate', 'Thiếu thông tin đăng nhập', 'error', 'Ô còn thiếu được báo lỗi ngay bên dưới.'],
+      ['parent-password-guide', 'Lấy mật khẩu', 'action', 'Hướng dẫn ba bước, có nút soạn sẵn tin nhắn.'],
+      ['parent-otp', 'Nhập mã xác thực', 'main', 'Mã gửi qua email, có đếm ngược thời gian hiệu lực và nút gửi lại.'],
+      ['parent-otp-invalid', 'Mã xác thực chưa đúng', 'error', 'Báo ngay dưới ô nhập, không dùng hộp thoại.'],
+      ['parent-email', 'Thêm email nhận mã', 'main', 'Hiện khi tài khoản chưa có email.'],
+      ['parent-login-error', 'Đăng nhập không thành công', 'error', ''],
+    ] },
+  { key: 'ph-chon-con', role: 'ph', code: 'PC', name: 'Chọn và đổi hồ sơ con', fn: '3', status: 'live',
+    desc: 'Phụ huynh có nhiều con chọn hồ sơ muốn xem sau khi đăng nhập, và đổi sang con khác bất cứ lúc nào từ Trang chủ hoặc tab Cá nhân.',
+    notes: ['Ứng dụng nhớ hồ sơ con đã chọn ở lần đăng nhập sau.', 'Đổi con là toàn bộ dữ liệu trên ứng dụng tải lại theo con đó.'],
+    flow: `flowchart LR
+  A["Chọn hồ sơ con"] --> B["Trang chủ của con"]
+  B -->|Thẻ đổi con| A
+  C["Tab Cá nhân"] -->|Danh sách con| B`,
+    shots: [
+      ['parent-select-child', 'Chọn hồ sơ con', 'main', 'Danh sách các con đã liên kết với tài khoản phụ huynh.'],
+      ['parent-home', 'Trang chủ phụ huynh', 'main', 'Lời chào phụ huynh kèm tên con, thẻ đổi hồ sơ con.'],
+      ['parent-switching', 'Đang chuyển hồ sơ', 'loading', ''],
+      ['parent-account', 'Tài khoản phụ huynh', 'main', 'Số điện thoại đăng nhập và danh sách con.'],
+    ] },
+  { key: 'ph-theo-doi', role: 'ph', code: 'PT', name: 'Theo dõi việc học của con', fn: '', status: 'live',
+    desc: 'Phụ huynh xem lịch học, điểm danh, kết quả học tập và học phí của con trên cùng những màn hình sinh viên đang dùng, chữ trên màn hình xưng hô theo phụ huynh.',
+    notes: ['Bảng tin, Thông báo và Trung tâm hỗ trợ dùng chung giao diện với sinh viên, xem ở phần Sinh viên.'],
+    flow: null,
+    shots: [
+      ['parent-schedule', 'Lịch học của con', 'main', ''],
+      ['parent-attendance', 'Điểm danh của con', 'main', ''],
+      ['parent-grades', 'Kết quả học tập của con', 'main', ''],
+      ['parent-finance', 'Học phí của con', 'main', ''],
+      ['parent-schedule-error', 'Không tải được lịch của con', 'error', 'Câu chữ xưng hô với phụ huynh.'],
+    ] },
+];
+
+const $ = (s) => document.querySelector(s);
+const $$ = (s) => document.querySelectorAll(s);
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const SHOTS = [];
+const byCode = new Map();
+MODULES.forEach((m) => {
+  m.list = m.shots.map(([id, title, kind, note], i) => {
+    const s = { id, title, kind, note, mod: m, code: `${m.code}-${String(i + 1).padStart(2, '0')}` };
+    s.index = SHOTS.push(s) - 1;
+    byCode.set(s.code, s);
+    return s;
+  });
+  m.cover = (m.list.find((s) => s.kind === 'main') || m.list[0]).id;
+});
+const fnText = (m) => (m.fn ? `Chức năng số ${m.fn}` : '');
+
+function render() {
+  for (const role of ['sv', 'ph']) $(`#fgrid-${role}`).innerHTML = MODULES.filter((m) => m.role === role).map((m) => `<a class="fcard" href="#${m.key}">
+    <div class="fthumb"><img src="img/${m.cover}.jpg?v=1798109854" alt="" loading="lazy"></div>
+    <div class="fbody">
+      <div class="row"><h3>${esc(m.name)}</h3><span class="pill ${m.status}">${STATUS[m.status]}</span></div>
+      <p>${esc(m.desc)}</p>
+      <span class="more">${m.list.length} màn hình →</span>
+    </div></a>`).join('');
+  $('#chips').innerHTML = MODULES.map((m) => `<a href="#${m.key}" data-key="${m.key}">${esc(m.name)}</a>`).join('');
+  $('#modules').innerHTML = MODULES.map((m) => `<section class="module" id="${m.key}" aria-labelledby="h-${m.key}">
+    <div class="mhead${m.flow ? '' : ' solo'}">
+      <div class="mhead-copy">
+        <div class="meta"><b>${ROLE[m.role]}</b><span class="pill ${m.status}">${STATUS[m.status]}</span>${fnText(m) ? `<span>${fnText(m)}</span>` : ''}</div>
+        <h2 id="h-${m.key}">${esc(m.name)}</h2>
+        <p class="desc">${esc(m.desc)}</p>
+        <ul class="notes">${m.notes.map((n) => `<li>${esc(n)}</li>`).join('')}</ul>
+      </div>
+      ${m.flow ? `<div class="flow"><div class="flow-label">Luồng thao tác</div><div class="flow-body"><div class="flow-src">${esc(m.flow)}</div></div></div>` : ''}
+    </div>
+    <div class="frames">${m.list.map((s) => `<figure class="frame" data-i="${s.index}" id="${s.code}">
+      <button type="button" class="frame-open" data-i="${s.index}" aria-label="Xem lớn ${s.code}: ${esc(s.title)}"><img src="img/${s.id}.jpg?v=1798109854" alt="${esc(s.title)}" loading="lazy" decoding="async" width="540" height="1200"></button>
+      <figcaption><div class="t"><b>${esc(s.title)}</b><span class="mono">${s.code}</span></div>${s.kind === 'main' ? '' : `<span class="pill ${s.kind}">${KIND[s.kind]}</span>`}</figcaption>
+    </figure>`).join('')}</div>
+  </section>`).join('');
+}
+
+/* Lọc + tìm (gõ không dấu vẫn tìm được) */
+let filter = 'all';
+let query = '';
+const norm = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[đĐ]/g, 'd').toLowerCase();
+function applyFilter() {
+  const q = norm(query.trim());
+  let shown = 0;
+  $$('.frame').forEach((fig) => {
+    const s = SHOTS[fig.dataset.i];
+    const okKind = filter === 'all' || (filter === 'main' ? s.kind === 'main' : ['loading', 'empty', 'error'].includes(s.kind));
+    const okQ = !q || norm(`${s.title} ${s.note} ${s.code} ${s.mod.name} ${ROLE[s.mod.role]}`).includes(q);
+    fig.hidden = !(okKind && okQ);
+    if (!fig.hidden) shown += 1;
+  });
+  $$('.module').forEach((sec) => { sec.hidden = !sec.querySelector('.frame:not([hidden])'); });
+  $('#empty').hidden = shown > 0;
+  if (!shown) $('#empty').innerHTML = `<b>Không có màn hình nào khớp “${esc(query.trim())}”</b>Thử từ khóa khác hoặc mã màn hình, ví dụ LH-03.`;
+}
+
+/* Xem lớn */
+const viewer = $('#viewer');
+let cur = null;
+function open(i, writeHash = true) {
+  cur = SHOTS[i];
+  const list = cur.mod.list;
+  if (viewer.open && $('#v-img').animate && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    $('#v-img').animate([{ opacity: 0.3, transform: 'scale(.97)' }, { opacity: 1, transform: 'none' }], { duration: 240, easing: 'cubic-bezier(0.16, 1, 0.3, 1)' });
+  }
+  $('#v-img').src = `img/${cur.id}.jpg?v=1798109854`;
+  $('#v-img').alt = cur.title;
+  $('#v-mod').textContent = `${ROLE[cur.mod.role]} · ${cur.mod.name}`;
+  $('#v-code').textContent = cur.code;
+  $('#v-title').textContent = cur.title;
+  $('#v-kind').innerHTML = `<span class="pill ${cur.kind === 'main' ? 'off' : cur.kind}">${KIND[cur.kind]}</span>`;
+  $('#v-note').textContent = cur.note || '';
+  $('#v-note').hidden = !cur.note;
+  $('#v-count').textContent = `${list.indexOf(cur) + 1}/${list.length} trong ${cur.mod.name}`;
+  $('#v-thumbs').innerHTML = list.map((s) => `<button data-i="${s.index}" aria-label="${s.code}" aria-current="${s === cur}"><img src="img/${s.id}.jpg?v=1798109854" alt=""></button>`).join('');
+  $('#v-thumbs [aria-current="true"]')?.scrollIntoView({ block: 'nearest', inline: 'center' });
+  $('#v-copy').textContent = 'Sao chép đường dẫn';
+  if (!viewer.open) { viewer.showModal(); document.documentElement.style.overflow = 'hidden'; }
+  if (writeHash) { try { history.replaceState(null, '', `#${cur.code}`); } catch (e) {} }
+}
+const step = (d) => { if (cur) open((cur.index + d + SHOTS.length) % SHOTS.length); };
+viewer.addEventListener('close', () => {
+  document.documentElement.style.overflow = '';
+  if (cur) { try { history.replaceState(null, '', `#${cur.mod.key}`); } catch (e) {} }
+  cur = null;
+});
+
+render();
+
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('.frame-open, .v-thumbs button');
+  if (b) open(Number(b.dataset.i));
+});
+$('#v-prev').onclick = () => step(-1);
+$('#v-next').onclick = () => step(1);
+$('#v-prev-m').onclick = () => step(-1);
+$('#v-next-m').onclick = () => step(1);
+$('#v-close').onclick = () => viewer.close();
+$('#v-copy').onclick = async () => {
+  const url = `${location.href.split('#')[0]}#${cur.code}`;
+  try { await navigator.clipboard.writeText(url); $('#v-copy').textContent = 'Đã sao chép đường dẫn'; }
+  catch (e) { $('#v-copy').textContent = url; }
+};
+viewer.addEventListener('keydown', (e) => {
+  if (e.key === 'ArrowLeft') step(-1);
+  if (e.key === 'ArrowRight') step(1);
+});
+let tx = null;
+let ty = null;
+$('#v-stage').addEventListener('touchstart', (e) => { tx = e.touches[0].clientX; ty = e.touches[0].clientY; }, { passive: true });
+$('#v-stage').addEventListener('touchend', (e) => {
+  if (tx === null) return;
+  const dx = e.changedTouches[0].clientX - tx;
+  const dy = e.changedTouches[0].clientY - ty;
+  if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) step(dx < 0 ? 1 : -1);
+  else if (dy > 90 && Math.abs(dy) > Math.abs(dx)) viewer.close();
+  tx = null;
+});
+$('#v-stage').addEventListener('click', (e) => { if (e.target.id === 'v-stage') viewer.close(); });
+
+$$('.seg button').forEach((b) => b.addEventListener('click', () => {
+  filter = b.dataset.f;
+  $$('.seg button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+  applyFilter();
+}));
+$('#q').addEventListener('input', (e) => {
+  query = e.target.value;
+  applyFilter();
+  if (query && window.scrollY < $('.bar').offsetTop) $('#modules').scrollIntoView();
+});
+$('#q').addEventListener('keydown', (e) => { if (e.key === 'Enter') e.target.blur(); });
+document.addEventListener('keydown', (e) => {
+  if (e.key === '/' && !viewer.open && document.activeElement.tagName !== 'INPUT') { e.preventDefault(); $('#q').focus(); }
+});
+
+/* Mục đang xem */
+const chips = [...$$('#chips a')];
+const io = new IntersectionObserver((entries) => {
+  entries.forEach((en) => {
+    if (!en.isIntersecting) return;
+    chips.forEach((a) => a.setAttribute('aria-current', String(a.dataset.key === en.target.id)));
+    const c = $(`#chips a[data-key="${en.target.id}"]`);
+    if (c) c.parentElement.scrollTo({ left: c.offsetLeft - 24, behavior: 'smooth' });
+  });
+}, { rootMargin: '-30% 0px -60% 0px' });
+$$('.module').forEach((s) => io.observe(s));
+
+function route() {
+  const h = decodeURIComponent(location.hash.slice(1));
+  if (byCode.has(h)) open(byCode.get(h).index, false);
+  else if (viewer.open) viewer.close();
+}
+window.addEventListener('hashchange', route);
+route();
+
+/* Sơ đồ luồng — theo màu của app */
+if (window.mermaid) {
+  window.mermaid.initialize({
+    startOnLoad: false, securityLevel: 'strict', theme: 'base',
+    flowchart: { curve: 'basis', nodeSpacing: 26, rankSpacing: 34, padding: 12, useMaxWidth: false },
+    themeVariables: {
+      fontFamily: getComputedStyle(document.body).fontFamily, fontSize: '13px',
+      primaryColor: '#FFF4EC', primaryBorderColor: '#FDD3B4', primaryTextColor: '#111827',
+      lineColor: '#9CA3AF', tertiaryColor: '#F6F7F9', edgeLabelBackground: '#FFFFFF',
+    },
+    themeCSS: '.node rect, .node polygon { rx: 10px; ry: 10px; } .edgeLabel { color: #6B7280; font-size: 12px; }',
+  });
+  document.fonts.ready.then(() => window.mermaid.run({ nodes: $$('.flow-src') })).catch(() => {});
+}
+
+/* Dải giao diện nổi bật */
+(() => {
+  const rail = $('#rail');
+  const by = (d) => rail.scrollBy({ left: d * (rail.querySelector('a').offsetWidth + 20), behavior: 'smooth' });
+  $('#rail-prev').onclick = () => by(-1);
+  $('#rail-next').onclick = () => by(1);
+})();
+
+/* Phần mở đầu: nghiêng theo con trỏ (máy tính), tách hai màn hình bên khi cuộn */
+(() => {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const stage = $('#stage');
+  if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    $('.hero').addEventListener('pointermove', (e) => {
+      const r = stage.getBoundingClientRect();
+      const x = (e.clientX - (r.left + r.width / 2)) / r.width;
+      const y = (e.clientY - (r.top + r.height / 2)) / r.height;
+      stage.style.setProperty('--ry', `${(x * 8).toFixed(2)}deg`);
+      stage.style.setProperty('--rx', `${(-y * 6).toFixed(2)}deg`);
+    });
+    $('.hero').addEventListener('pointerleave', () => { stage.style.setProperty('--ry', '0deg'); stage.style.setProperty('--rx', '0deg'); });
+  }
+  let ticking = false;
+  addEventListener('scroll', () => {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(() => {
+      stage.style.setProperty('--spread', Math.min(1, scrollY / 500).toFixed(3));
+      ticking = false;
+    });
+  }, { passive: true });
+})();
+</script>
+<script src="site.js?v=1798109854"></script>

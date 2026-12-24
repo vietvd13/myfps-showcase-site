@@ -1,0 +1,516 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Design token MyFPS</title>
+<link rel="icon" href="brand/app-icon.png?v=1798109854">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="site.css?v=1798109854">
+<style>
+/* Layout: tài liệu token — mục lục chip dính ở trên, mỗi nhóm token là một khối: tiêu đề + mô tả + mẫu trực quan. */
+:root { padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+.t-hero { padding-block: 64px 32px; display: grid; gap: 14px; }
+.t-hero h1 { margin: 0; font-size: clamp(32px, 4.5vw, 48px); line-height: 1.1; font-weight: 800; letter-spacing: -.025em; }
+.t-hero p { margin: 0; font-size: 17px; line-height: 26px; color: var(--text-2); max-width: 60ch; }
+.t-facts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+.t-facts span { font-size: 13px; color: var(--text-2); background: var(--surface); border-radius: 999px; padding: 6px 12px; box-shadow: var(--shadow-1); }
+
+.t-nav { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 60px); z-index: 40; background: rgba(236, 238, 242, .92); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid rgba(17, 24, 39, .06); }
+.t-nav .container { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; padding-block: 10px; }
+.t-nav .container::-webkit-scrollbar { display: none; }
+.t-nav a { flex: none; height: 34px; display: inline-flex; align-items: center; padding: 0 14px; border-radius: 999px; background: var(--surface); color: var(--text-2); text-decoration: none; font-size: 13.5px; box-shadow: inset 0 0 0 1px var(--border); }
+.t-nav a[aria-current="true"] { background: var(--primary-soft); color: var(--primary-text); font-weight: 600; box-shadow: inset 0 0 0 1px var(--primary); }
+
+.block { padding-top: 64px; scroll-margin-top: 120px; }
+.block-head { display: grid; gap: 6px; margin-bottom: 24px; max-width: 720px; }
+.block-head h2 { margin: 0; font-size: 26px; line-height: 32px; font-weight: 800; letter-spacing: -.02em; }
+.block-head p { margin: 0; color: var(--text-2); font-size: 15px; line-height: 23px; }
+.group-title { margin: 28px 0 12px; font-size: 13px; font-weight: 700; color: var(--text-3); }
+.group-title:first-of-type { margin-top: 0; }
+
+/* Màu */
+.swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 14px; }
+.sw { all: unset; display: grid; grid-template-rows: 92px auto; background: var(--surface); border-radius: var(--r-lg); overflow: hidden; box-shadow: var(--shadow-1); cursor: copy; transition: box-shadow .2s var(--ease-out), transform .2s var(--ease-out); }
+.sw:hover { box-shadow: var(--shadow-3); transform: translateY(-2px); }
+.sw:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+.sw-chip { position: relative; background-image: linear-gradient(45deg, #E5E7EB 25%, transparent 25%), linear-gradient(-45deg, #E5E7EB 25%, transparent 25%), linear-gradient(45deg, transparent 75%, #E5E7EB 75%), linear-gradient(-45deg, transparent 75%, #E5E7EB 75%); background-size: 12px 12px; background-position: 0 0, 0 6px, 6px -6px, -6px 0; background-color: #fff; }
+.sw-chip i { position: absolute; inset: 0; box-shadow: inset 0 -1px 0 rgba(17, 24, 39, .06); }
+.sw-body { padding: 12px 14px 14px; display: grid; gap: 2px; min-width: 0; }
+.sw-body b { font-size: 14px; line-height: 20px; }
+.sw-body .mono { font-size: 12px; color: var(--text-3); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sw-body small { font-size: 12.5px; line-height: 18px; color: var(--text-3); margin-top: 4px; }
+.toast { position: fixed; left: 50%; bottom: max(24px, env(safe-area-inset-bottom, 0px)); translate: -50% 0; z-index: 80; background: var(--ink); color: #fff; font-size: 14px; padding: 10px 16px; border-radius: 999px; box-shadow: var(--shadow-4); opacity: 0; pointer-events: none; transition: opacity .2s var(--ease-out), translate .2s var(--ease-out); }
+.toast.show { opacity: 1; translate: -50% -6px; }
+
+/* Kiểu chữ */
+.type { background: var(--surface); border-radius: var(--r-lg); box-shadow: var(--shadow-1); overflow: hidden; }
+.type-row { display: grid; grid-template-columns: 180px minmax(0, 1fr) 210px; gap: 16px 24px; align-items: center; padding: 18px 22px; border-top: 1px solid var(--divider); }
+.type-row:first-child { border-top: 0; }
+.type-name b { display: block; font-size: 14px; }
+.type-name span { font-size: 12.5px; color: var(--text-3); }
+.type-sample { color: var(--text); min-width: 0; overflow-wrap: anywhere; }
+.type-spec { font-family: var(--mono); font-size: 12px; color: var(--text-3); line-height: 18px; text-align: right; }
+
+/* Khoảng cách */
+.scale { background: var(--surface); border-radius: var(--r-lg); box-shadow: var(--shadow-1); padding: 8px 22px; }
+.scale-row { display: grid; grid-template-columns: 70px 56px minmax(0, 1fr); gap: 16px; align-items: center; padding: 10px 0; border-top: 1px solid var(--divider); }
+.scale-row:first-child { border-top: 0; }
+.scale-row b { font-size: 14px; }
+.scale-row .mono { font-size: 12.5px; color: var(--text-3); }
+.scale-row i { display: block; height: 14px; border-radius: 4px; background: linear-gradient(90deg, var(--primary-light), var(--primary)); }
+
+/* Bo góc + đổ bóng */
+.tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 16px; }
+.tile { background: var(--surface); border-radius: var(--r-lg); box-shadow: var(--shadow-1); padding: 18px; display: grid; gap: 14px; justify-items: start; }
+.tile .demo { width: 72px; height: 72px; background: var(--primary-soft); border: 2px solid var(--primary); }
+.tile b { font-size: 14px; display: block; }
+.tile .mono { font-size: 12px; color: var(--text-3); }
+.tile small { display: block; font-size: 12.5px; color: var(--text-3); line-height: 18px; margin-top: 2px; }
+.shadows { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 24px; padding: 28px; background: var(--chrome); border-radius: var(--r-xl); }
+.shadow-card { background: var(--surface); border-radius: var(--r-lg); height: 120px; padding: 16px; display: flex; flex-direction: column; justify-content: flex-end; }
+.shadow-card b { font-size: 14px; }
+.shadow-card .mono { font-size: 11.5px; color: var(--text-3); }
+
+/* Chuyển động */
+.motion { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; }
+.panel { background: var(--surface); border-radius: var(--r-lg); box-shadow: var(--shadow-1); padding: 20px 22px; min-width: 0; }
+.panel h3 { margin: 0 0 14px; font-size: 15px; }
+.dur { display: grid; grid-template-columns: 76px 60px minmax(0, 1fr); gap: 12px; align-items: center; padding: 8px 0; }
+.dur b { font-size: 14px; } .dur .mono { font-size: 12.5px; color: var(--text-3); }
+.dur .track { height: 8px; border-radius: 999px; background: var(--surface-muted); overflow: hidden; }
+.dur .track i { display: block; height: 100%; width: 0; border-radius: 999px; background: var(--primary); }
+.play .dur .track i { width: 100%; transition-property: width; transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1); }
+.curves { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.curve { display: grid; gap: 6px; }
+.curve svg { width: 100%; height: auto; background: var(--chrome); border-radius: var(--r-md); }
+.curve b { font-size: 13.5px; } .curve .mono { font-size: 11.5px; color: var(--text-3); }
+.replay { margin-top: 10px; height: 36px; font-size: 13px; padding: 0 14px; }
+
+/* Thành phần */
+.lib-sum { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 20px; }
+.lib-sum div { background: var(--surface); border-radius: var(--r-lg); box-shadow: var(--shadow-1); padding: 16px 18px; display: grid; gap: 2px; }
+.lib-sum b { font-size: 28px; line-height: 34px; font-weight: 800; color: var(--primary-text); letter-spacing: -.02em; }
+.lib-sum span { font-size: 13px; line-height: 18px; color: var(--text-3); }
+.lib { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.lib-item { background: var(--surface); border-radius: var(--r-lg); box-shadow: var(--shadow-1); overflow: hidden; display: grid; grid-template-rows: auto 1fr; min-width: 0; }
+.lib-shot { background: var(--bg); padding: 18px; display: grid; place-items: center; border-bottom: 1px solid var(--divider); }
+.lib-shot img { display: block; width: 100%; max-width: 380px; max-height: 360px; object-fit: contain; border-radius: var(--r-md); box-shadow: 0 1px 2px rgba(17,24,39,.06), 0 8px 24px -12px rgba(17,24,39,.18); transition: transform .32s var(--ease-out); }
+.lib-item:hover .lib-shot img { transform: translateY(-2px) scale(1.01); }
+.lib-body { padding: 18px 20px 20px; display: grid; gap: 10px; align-content: start; }
+.lib-title { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 12px; }
+.lib-title h3 { margin: 0; font-size: 16px; line-height: 22px; }
+.lib-title code { font: 500 12px/17px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: var(--text-3); background: var(--surface-muted); padding: 2px 8px; border-radius: 6px; }
+.lib-body ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 4px; }
+.lib-body li { font-size: 13.5px; line-height: 19px; color: var(--text-2); }
+.lib-why { margin: 0; font-size: 13.5px; line-height: 20px; color: var(--text); background: var(--primary-soft); border-radius: var(--r-sm); padding: 10px 12px; }
+.lib-use { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 12px; }
+.lib-use b { font-size: 12px; color: var(--text-2); margin-right: 2px; }
+.lib-use span { color: var(--text-3); box-shadow: inset 0 0 0 1px var(--border); border-radius: 999px; padding: 2px 9px; line-height: 18px; }
+@media (max-width: 860px) { .lib { grid-template-columns: minmax(0, 1fr); } .lib-sum { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .lib-shot { padding: 14px; } .lib-body { padding: 16px; } .lib-sum b { font-size: 24px; line-height: 30px; } }
+.lib-body .tap { justify-self: start; display: inline-flex; font-size: 12.5px; font-weight: 600; color: var(--primary-text); background: var(--primary-soft); border-radius: 999px; padding: 3px 10px; text-decoration: none; }
+
+/* Tương phản */
+.contrast { background: var(--surface); border-radius: var(--r-lg); box-shadow: var(--shadow-1); overflow: hidden; }
+.contrast-row { display: grid; grid-template-columns: 150px minmax(0, 1fr) 90px 130px; gap: 12px 20px; align-items: center; padding: 14px 20px; border-top: 1px solid var(--divider); }
+.contrast-row:first-child { border-top: 0; }
+.c-sample { height: 44px; border-radius: var(--r-sm); display: grid; place-items: center; font-weight: 600; font-size: 15px; box-shadow: inset 0 0 0 1px rgba(17,24,39,.06); }
+.c-name b { display: block; font-size: 14px; }
+.c-name span { font-size: 12.5px; color: var(--text-3); line-height: 18px; display: block; }
+.c-name em { font-style: normal; display: block; margin-top: 4px; font-size: 12.5px; color: var(--primary-text); }
+.c-ratio { font-family: var(--mono); font-size: 15px; font-weight: 600; text-align: right; }
+.c-badge { justify-self: end; }
+.a11y-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 16px; }
+.meta-chip { background: var(--surface); border-radius: var(--r-lg); box-shadow: var(--shadow-1); padding: 16px 18px; display: grid; gap: 2px; }
+.meta-chip b { font-size: 18px; }
+.meta-chip span { font-size: 13.5px; color: var(--text-2); line-height: 20px; }
+@media (max-width: 720px) { .contrast-row { grid-template-columns: 96px minmax(0, 1fr) auto; padding: 12px 14px; } .c-badge { grid-column: 3; } .c-ratio { grid-column: 3; grid-row: 1; } .c-badge { grid-row: 2; } .c-name { grid-row: 1 / span 2; grid-column: 2; } .c-sample { grid-row: 1 / span 2; font-size: 13px; } .a11y-facts { grid-template-columns: minmax(0, 1fr); } }
+
+@media (max-width: 860px) {
+  .type-row { grid-template-columns: minmax(0, 1fr); gap: 6px; padding: 16px 18px; }
+  .type-spec { text-align: left; }
+  .motion { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 720px) {
+  .t-nav { top: calc(env(safe-area-inset-top, 0px) + 56px); }
+  .t-hero { padding-block: 40px 24px; }
+  .t-hero p { font-size: 15.5px; line-height: 24px; }
+  .block { padding-top: 48px; }
+  .block-head h2 { font-size: 22px; line-height: 28px; }
+}
+@media (max-width: 560px) {
+  .swatches { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .sw { grid-template-rows: 64px auto; border-radius: var(--r-md); }
+  .sw-body { padding: 10px 12px 12px; }
+  .sw-body b { font-size: 13px; line-height: 18px; }
+  .sw-body small { display: none; }
+  .scale { padding: 4px 16px; }
+  .scale-row { grid-template-columns: 52px 44px minmax(0, 1fr); gap: 10px; }
+  .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .tile { padding: 14px; }
+  .tile .demo { width: 56px; height: 56px; }
+  .shadows { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; padding: 16px; }
+  .shadow-card { height: 96px; padding: 12px; }
+  .dur { grid-template-columns: 64px 52px minmax(0, 1fr); }
+  .panel { padding: 16px 18px; }
+}
+</style>
+</head>
+<body>
+
+<header class="topnav">
+  <div class="container topnav-in">
+    <a class="logo" href="./"><img src="brand/app-icon.png?v=1798109854" alt="" width="30" height="30"><span>MyFPS</span></a>
+    <nav class="tabs" aria-label="Trang">
+      <a href="./">Màn hình</a>
+      <a href="design.html">Thiết kế</a>
+      <a href="tokens.html" aria-current="page">Design token</a>
+      <a href="store.html">Store</a>
+    </nav>
+    <span class="spacer"></span>
+    <img class="org" src="brand/logo.png?v=1798109854" alt="FPT Polyschool" width="67" height="26">
+  </div>
+</header>
+
+<section class="container t-hero">
+  <h1>Design token</h1>
+  <p>Bộ giá trị thiết kế dùng chung trên toàn bộ ứng dụng MyFPS: màu sắc, kiểu chữ, khoảng cách, bo góc, đổ bóng và chuyển động. Mọi màn hình đều được xây dựng từ bộ token này nên giao diện luôn đồng nhất. Các giá trị dưới đây lấy trực tiếp từ mã nguồn ứng dụng.</p>
+  <div class="t-facts"><span>Màu thương hiệu #F97316</span><span>Font hệ thống: SF Pro (iOS), Roboto (Android)</span><span>Lưới khoảng cách 4 pt</span></div>
+</section>
+
+<nav class="t-nav" aria-label="Nhóm token">
+  <div class="container" id="t-nav">
+    <a href="#mau-sac" data-key="mau-sac">Màu sắc</a>
+    <a href="#kieu-chu" data-key="kieu-chu">Kiểu chữ</a>
+    <a href="#khoang-cach" data-key="khoang-cach">Khoảng cách</a>
+    <a href="#bo-goc" data-key="bo-goc">Bo góc</a>
+    <a href="#do-bong" data-key="do-bong">Đổ bóng</a>
+    <a href="#chuyen-dong" data-key="chuyen-dong">Chuyển động</a>
+    <a href="#tiep-can" data-key="tiep-can">Tiếp cận</a>
+    <a href="#thanh-phan" data-key="thanh-phan">Thành phần</a>
+  </div>
+</nav>
+
+<main class="container">
+  <section class="block" id="mau-sac" aria-labelledby="h-mau">
+    <div class="block-head">
+      <h2 id="h-mau">Màu sắc</h2>
+      <p>Cam là màu thương hiệu, dùng cho hành động chính và trạng thái đang chọn. Nền xám lạnh giúp các thẻ trắng nổi lên. Màu trạng thái luôn đi kèm phiên bản nền nhạt để làm nhãn. Bấm vào ô màu để sao chép mã màu.</p>
+    </div>
+    <div id="colors"></div>
+  </section>
+
+  <section class="block" id="kieu-chu" aria-labelledby="h-chu">
+    <div class="block-head">
+      <h2 id="h-chu">Kiểu chữ</h2>
+      <p>Ứng dụng dùng font hệ thống của từng nền tảng (SF Pro trên iOS, Roboto trên Android) để chữ tiếng Việt hiển thị sắc nét và quen thuộc với người dùng. Cỡ chữ được cố định, không thay đổi theo cài đặt cỡ chữ của máy, để bố cục luôn ổn định.</p>
+    </div>
+    <div class="type" id="type"></div>
+  </section>
+
+  <section class="block" id="khoang-cach" aria-labelledby="h-kc">
+    <div class="block-head">
+      <h2 id="h-kc">Khoảng cách</h2>
+      <p>Thang khoảng cách bội số của 4. Lề màn hình mặc định 20 pt, khoảng cách giữa các khối 24 pt, vùng chạm tối thiểu 44 pt.</p>
+    </div>
+    <div class="scale" id="spacing"></div>
+  </section>
+
+  <section class="block" id="bo-goc" aria-labelledby="h-bg">
+    <div class="block-head">
+      <h2 id="h-bg">Bo góc</h2>
+      <p>Bo góc lớn dần theo kích thước thành phần: nhãn nhỏ 6–10 pt, ô nhập và nút 14 pt, thẻ 18 pt, bảng trượt từ dưới lên 24–32 pt.</p>
+    </div>
+    <div class="tiles" id="radius"></div>
+  </section>
+
+  <section class="block" id="do-bong" aria-labelledby="h-db">
+    <div class="block-head">
+      <h2 id="h-db">Đổ bóng</h2>
+      <p>Bốn mức độ nổi. Mức 1 không đổ bóng, dùng cho nội dung nằm phẳng; mức 2 cho thẻ; mức 3 và 4 cho bảng nổi và hộp thoại.</p>
+    </div>
+    <div class="shadows" id="shadows"></div>
+  </section>
+
+  <section class="block" id="chuyen-dong" aria-labelledby="h-cd">
+    <div class="block-head">
+      <h2 id="h-cd">Chuyển động</h2>
+      <p>Chuyển động ngắn và dứt khoát để phản hồi thao tác. Phần lớn hiệu ứng dùng đường cong “out”: bắt đầu nhanh, dừng êm.</p>
+    </div>
+    <div class="motion">
+      <div class="panel" id="durations-panel">
+        <h3>Thời lượng</h3>
+        <div id="durations"></div>
+        <button class="btn btn-ghost replay" id="replay" type="button">Phát lại</button>
+      </div>
+      <div class="panel">
+        <h3>Đường cong</h3>
+        <div class="curves" id="curves"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="tiep-can" aria-labelledby="h-tc">
+    <div class="block-head">
+      <h2 id="h-tc">Khả năng tiếp cận</h2>
+      <p>Độ tương phản giữa chữ và nền của từng cặp màu đang dùng, tính theo công thức WCAG 2.1. Chuẩn AA yêu cầu tối thiểu 4,5:1 với chữ thường và 3:1 với chữ lớn; AAA yêu cầu 7:1. Các cặp chưa đạt được ghi rõ kèm hướng điều chỉnh.</p>
+    </div>
+    <div class="contrast" id="contrast"></div>
+    <div class="a11y-facts">
+      <div class="meta-chip"><b>44 pt</b><span>Vùng chạm tối thiểu</span></div>
+      <div class="meta-chip"><b>Cố định</b><span>Cỡ chữ không đổi theo cài đặt máy, bố cục không vỡ</span></div>
+      <div class="meta-chip"><b>Có nhãn</b><span>Các nút biểu tượng như Quay lại, Đóng, Thông báo, Tìm kiếm có mô tả cho trình đọc màn hình</span></div>
+    </div>
+  </section>
+
+  <section class="block" id="thanh-phan" aria-labelledby="h-tp">
+    <div class="block-head">
+      <h2 id="h-tp">Thư viện thành phần</h2>
+      <p>Ứng dụng được ghép từ một bộ thành phần dùng chung, không vẽ riêng từng màn. Ảnh dưới đây cắt trực tiếp từ ứng dụng. Số liệu “dùng ở” được đếm từ mã nguồn, cho thấy một thành phần được tái sử dụng ở bao nhiêu nơi: sửa một chỗ, mọi màn hình đổi theo.</p>
+    </div>
+    <div class="lib-sum">
+      <div><b>12</b><span>thành phần cốt lõi</span></div>
+      <div><b>47</b><span>tệp dùng thẻ hoặc đầu mục</span></div>
+      <div><b>42</b><span>tệp gọi chung một hộp thông báo</span></div>
+    </div>
+    <div class="lib" id="lib"></div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="container foot-in">
+    <div class="foot-brand"><img src="brand/app-icon.png?v=1798109854" alt="" width="44" height="44"><div><b>MyFPS</b><span>Sinh viên &amp; Phụ huynh FPT Polytechnic School</span></div></div>
+    <nav class="foot-nav" aria-label="Các trang"><a href="./">Màn hình</a><a href="design.html">Thiết kế</a><a href="tokens.html" aria-current="page">Design token</a><a href="store.html">Store</a></nav>
+    <img class="foot-org" src="brand/logo.png?v=1798109854" alt="FPT Polyschool" width="90" height="35">
+  </div>
+  <div class="container foot-note"><p>Token được định nghĩa trong mã nguồn ứng dụng và dùng chung cho mọi màn hình. Thay đổi token sẽ cập nhật đồng loạt trên toàn ứng dụng.</p><p>© 2026 FPT Polytechnic School</p></div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const COLORS = [
+  ['Thương hiệu', [
+    ['primary', '#F97316', 'Màu chính: nút, mục đang chọn, điểm nhấn'],
+    ['primaryDark', '#EA580C', 'Nút khi nhấn, cuối dải chuyển màu'],
+    ['primaryLight', '#FB923C', 'Đầu dải chuyển màu'],
+    ['primaryText', '#B4430E', 'Chữ màu cam trên nền sáng'],
+    ['primaryMuted', 'rgba(249, 115, 22, 0.14)', 'Nền mục đang chọn'],
+    ['primarySoft', 'rgba(249, 115, 22, 0.08)', 'Nền nhấn nhẹ'],
+  ]],
+  ['Chữ', [
+    ['textPrimary', '#111827', 'Tiêu đề, nội dung chính'],
+    ['textSecondary', '#4B5563', 'Nội dung phụ'],
+    ['textTertiary', '#6B7280', 'Chú thích, nhãn'],
+    ['textDisabled', '#9CA3AF', 'Chữ vô hiệu, gợi ý trong ô nhập'],
+  ]],
+  ['Nền và bề mặt', [
+    ['background', '#F6F7F9', 'Nền màn hình'],
+    ['surface', '#FFFFFF', 'Thẻ, bảng, hộp thoại'],
+    ['surfaceMuted', '#F2F4F7', 'Ô nhập, vùng phụ'],
+    ['surfaceSunken', '#E9ECF1', 'Vùng chìm, khung xương khi tải'],
+    ['border', '#E5E7EB', 'Viền thành phần'],
+    ['divider', '#EDF1F3', 'Đường kẻ phân cách'],
+  ]],
+  ['Trạng thái', [
+    ['success', '#16A34A', 'Thành công, có mặt, đã đạt'],
+    ['warning', '#D97706', 'Cảnh báo, chưa thanh toán'],
+    ['danger', '#DC2626', 'Lỗi, vắng, chưa đạt'],
+    ['info', '#2563EB', 'Thông tin'],
+    ['successSoft', 'rgba(22, 163, 74, 0.12)', 'Nền nhãn thành công'],
+    ['dangerSoft', 'rgba(220, 38, 38, 0.11)', 'Nền nhãn lỗi'],
+  ]],
+  ['Danh mục tin', [
+    ['categoryAcademic', '#4F46E5', 'Học tập'],
+    ['categoryTuition', '#D97706', 'Học phí'],
+    ['categoryActivity', '#0D9488', 'Hoạt động'],
+    ['categoryService', '#7C3AED', 'Dịch vụ'],
+  ]],
+  ['Đầu màn hình', [
+    ['softHeaderWarm', '#FBBB8D', 'Dải màu đầu các tab'],
+    ['softHeaderMint', '#CDE0CD', 'Dải màu đầu các tab'],
+    ['softHeaderSky', '#C8D8E7', 'Dải màu đầu các tab'],
+    ['gradesTableHeaderBg', '#293681', 'Đầu bảng điểm'],
+  ]],
+];
+
+const TYPE = [
+  ['numberHero', 'Số lớn nhất', 36, 44, 800, -0.8, '3,750,000'],
+  ['numberLarge', 'Số nổi bật', 32, 38, 800, -0.6, '7.60'],
+  ['display', 'Tiêu đề màn hình', 28, 34, 800, -0.4, 'Trung tâm hỗ trợ'],
+  ['title', 'Tiêu đề khối', 22, 28, 700, -0.2, 'Lịch sử giao dịch'],
+  ['numberMedium', 'Số vừa', 20, 26, 700, 0, '14:10 – 16:10'],
+  ['heading', 'Đề mục', 17, 24, 700, 0, 'Lịch học sắp tới'],
+  ['subheading', 'Đề mục phụ', 15, 21, 600, 0, 'Lập trình web'],
+  ['body', 'Nội dung', 15, 22, 400, 0, 'Bạn được ghi nhận vắng mặt buổi 2 môn Lập trình web.'],
+  ['label', 'Nhãn nút', 14, 20, 600, 0, 'Đăng nhập bằng FE ID'],
+  ['bodySmall', 'Nội dung nhỏ', 13, 19, 400, 0, 'WEB1013 · P.301'],
+  ['caption', 'Chú thích', 12, 17, 500, 0, 'Cập nhật lúc 13:51'],
+  ['overline', 'Nhãn viết hoa', 11, 15, 700, 0.8, 'Tiếp theo'],
+];
+
+const SPACING = [['xxs', 2], ['xs', 4], ['sm', 8], ['ms', 12], ['md', 16], ['lg', 20], ['xl', 24], ['xxl', 32], ['xxxl', 40]];
+const RADIUS = [['xs', 6, 'Nhãn nhỏ'], ['sm', 10, 'Biểu tượng, ô nhỏ'], ['md', 14, 'Nút, ô nhập'], ['lg', 18, 'Thẻ'], ['xl', 24, 'Bảng trượt'], ['xxl', 32, 'Bảng lớn'], ['full', 999, 'Nhãn tròn, ảnh đại diện']];
+const SHADOWS = [
+  ['level1', 'none', 'Phẳng, không đổ bóng'],
+  ['level2', '0 4px 14px rgba(28,28,30,.08)', 'y 4 · blur 14 · 8%'],
+  ['level3', '0 8px 20px rgba(28,28,30,.12)', 'y 8 · blur 20 · 12%'],
+  ['level4', '0 14px 28px rgba(28,28,30,.16)', 'y 14 · blur 28 · 16%'],
+];
+const DURATIONS = [['instant', 120], ['fast', 180], ['base', 240], ['slow', 320], ['ambient', 640]];
+const CURVES = [['out', [0.16, 1, 0.3, 1], 'Mặc định khi xuất hiện'], ['in', [0.5, 0, 0.75, 0], 'Khi biến mất'], ['inOut', [0.65, 0, 0.35, 1], 'Chuyển giữa hai trạng thái'], ['emphasized', [0.34, 1.56, 0.64, 1], 'Nhấn mạnh, có nảy nhẹ']];
+
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+$('#colors').innerHTML = COLORS.map(([group, list]) => `<h3 class="group-title">${group}</h3><div class="swatches">${list.map(([name, value, use]) => `
+  <button class="sw" type="button" data-copy="${esc(value)}" aria-label="Sao chép ${esc(name)} ${esc(value)}">
+    <span class="sw-chip"><i style="background:${value}"></i></span>
+    <span class="sw-body"><b>${esc(name)}</b><span class="mono">${esc(value)}</span><small>${esc(use)}</small></span>
+  </button>`).join('')}</div>`).join('');
+
+$('#type').innerHTML = TYPE.map(([name, label, size, lh, weight, ls, sample]) => `<div class="type-row">
+  <div class="type-name"><b>${label}</b><span class="mono">${name}</span></div>
+  <div class="type-sample" style="font-size:${size}px;line-height:${lh}px;font-weight:${weight};letter-spacing:${ls}px;${name === 'overline' ? 'text-transform:uppercase;' : ''}">${esc(sample)}</div>
+  <div class="type-spec">${size}/${lh} · ${weight}${ls ? ` · ${ls > 0 ? '+' : ''}${ls}` : ''}</div>
+</div>`).join('');
+
+$('#spacing').innerHTML = SPACING.map(([n, v]) => `<div class="scale-row"><b>${n}</b><span class="mono">${v} pt</span><i style="width:${(v / 40) * 100}%"></i></div>`).join('');
+$('#radius').innerHTML = RADIUS.map(([n, v, use]) => `<div class="tile"><div class="demo" style="border-radius:${Math.min(v, 36)}px"></div><div><b>${n}</b><span class="mono">${v === 999 ? 'tròn' : `${v} pt`}</span><small>${use}</small></div></div>`).join('');
+$('#shadows').innerHTML = SHADOWS.map(([n, v, d]) => `<div class="shadow-card" style="box-shadow:${v === 'none' ? '0 0 0 1px #E5E7EB' : v}"><b>${n}</b><span class="mono">${d}</span></div>`).join('');
+$('#durations').innerHTML = DURATIONS.map(([n, ms]) => `<div class="dur"><b>${n}</b><span class="mono">${ms} ms</span><span class="track"><i style="transition-duration:${ms}ms"></i></span></div>`).join('');
+$('#curves').innerHTML = CURVES.map(([n, [x1, y1, x2, y2], use]) => {
+  const W = 120, H = 90, P = 14;
+  const X = (v) => P + v * (W - 2 * P);
+  const Y = (v) => H - P - v * (H - 2 * P);
+  return `<div class="curve"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Đường cong ${n}">
+    <path d="M${X(0)} ${Y(0)} L${X(1)} ${Y(1)}" stroke="#D1D5DB" stroke-width="1" stroke-dasharray="3 3" fill="none"/>
+    <path d="M${X(0)} ${Y(0)} C${X(x1)} ${Y(y1)} ${X(x2)} ${Y(y2)} ${X(1)} ${Y(1)}" stroke="#F97316" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+    <circle cx="${X(0)}" cy="${Y(0)}" r="3" fill="#F97316"/><circle cx="${X(1)}" cy="${Y(1)}" r="3" fill="#F97316"/>
+  </svg><div><b>${n}</b><br><span class="mono">${[x1, y1, x2, y2].join(', ')}</span></div></div>`;
+}).join('');
+
+// Độ tương phản WCAG 2.1, tính từ mã màu token
+const CPAIRS = [
+  ["Chữ chính", "textPrimary trên surface", "#111827", "#FFFFFF"],
+  ["Chữ phụ", "textSecondary trên surface", "#4B5563", "#FFFFFF"],
+  ["Chú thích", "textTertiary trên surface", "#6B7280", "#FFFFFF"],
+  ["Chữ cam", "primaryText trên surface", "#B4430E", "#FFFFFF"],
+  ["Đầu bảng điểm", "Chữ trắng trên gradesTableHeaderBg", "#FFFFFF", "#293681"],
+  ["Nhãn Vắng", "dangerText trên dangerSoft", "#B91C1C", ["#DC2626", .11]],
+  ["Nhãn Có mặt", "successText trên successSoft", "#15803D", ["#16A34A", .12], "#166534"],
+  ["Nhãn Chưa thanh toán", "warningText trên warningSoft", "#B45309", ["#D97706", .13], "#92400E"],
+  ["Nút chính", "Chữ trắng trên primary", "#FFFFFF", "#F97316", null, "#C2410C"],
+  ["Gợi ý trong ô nhập", "textDisabled trên surface", "#9CA3AF", "#FFFFFF", "#6B7280"],
+];
+const hx = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+const toHex = (c) => "#" + c.map((v) => v.toString(16).padStart(2, "0")).join("").toUpperCase();
+const bgOf = (b) => (Array.isArray(b) ? toHex(hx(b[0]).map((v) => Math.round(v * b[1] + 255 * (1 - b[1])))) : b);
+const lum = (c) => { const [r, g, b] = hx(c).map((v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
+const ratio = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
+const grade = (r) => (r >= 7 ? ["live", "Đạt AAA"] : r >= 4.5 ? ["live", "Đạt AA"] : r >= 3 ? ["part", "Chỉ đạt với chữ lớn"] : ["error", "Chưa đạt"]);
+const fmt = (r) => r.toFixed(2).replace(".", ",") + ":1";
+$("#contrast").innerHTML = CPAIRS.map(([name, use, fg, bgRaw, fixFg, fixBg]) => {
+  const bg = bgOf(bgRaw);
+  const r = ratio(fg, bg);
+  const [cls, label] = grade(r);
+  let fix = "";
+  if (r < 4.5 && (fixFg || fixBg)) {
+    const nf = fixFg || fg, nb = fixBg || bg;
+    fix = "<em>Hướng điều chỉnh: " + (fixFg ? "đổi màu chữ sang " + fixFg : "đổi màu nền sang " + fixBg) + " → " + fmt(ratio(nf, nb)) + "</em>";
+  }
+  return `<div class="contrast-row"><span class="c-sample" style="color:${fg};background:${bg}">Aa Học phí</span><span class="c-name"><b>${name}</b><span>${use}</span>${fix}</span><span class="c-ratio">${fmt(r)}</span><span class="pill ${cls} c-badge">${label}</span></div>`;
+}).join("");
+
+function playDurations() {
+  const p = $('#durations-panel');
+  p.classList.remove('play');
+  void p.offsetWidth;
+  requestAnimationFrame(() => p.classList.add('play'));
+}
+$('#replay').addEventListener('click', playDurations);
+new IntersectionObserver((en, obs) => { if (en[0].isIntersecting) { playDurations(); obs.disconnect(); } }, { threshold: 0.5 }).observe($('#durations-panel'));
+
+let tt;
+document.addEventListener('click', async (e) => {
+  const b = e.target.closest('[data-copy]');
+  if (!b) return;
+  const v = b.dataset.copy;
+  let msg = `Đã sao chép ${v}`;
+  try { await navigator.clipboard.writeText(v); } catch (err) { msg = v; }
+  const t = $('#toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(tt);
+  tt = setTimeout(() => t.classList.remove('show'), 1600);
+});
+
+const links = [...document.querySelectorAll('#t-nav a')];
+const io = new IntersectionObserver((entries) => {
+  entries.forEach((en) => {
+    if (!en.isIntersecting) return;
+    links.forEach((a) => a.setAttribute('aria-current', String(a.dataset.key === en.target.id)));
+    const c = links.find((a) => a.dataset.key === en.target.id);
+    if (c) c.parentElement.scrollTo({ left: c.offsetLeft - 24, behavior: 'smooth' });
+  });
+}, { rootMargin: '-30% 0px -60% 0px' });
+document.querySelectorAll('.block').forEach((s) => io.observe(s));
+
+// Thư viện thành phần — số tệp / nhóm chức năng đếm bằng grep trong mã nguồn ứng dụng.
+const LIB = [
+  { id: 'button', name: 'Nút bấm', code: 'Button', files: 27, mods: ['Đăng nhập', 'Lịch học', 'Học phí', 'Bảng tin', 'Thông báo', 'Cá nhân', 'Hỗ trợ'],
+    spec: ['6 kiểu: chính, phụ, nhạt, huỷ, nguy hiểm, trong suốt', '3 cỡ cao 36 / 44 / 52 pt, bo 14 pt', 'Trạng thái đang xử lý và vô hiệu có sẵn'],
+    why: 'Mọi nút trong ứng dụng đi qua một thành phần, nên cùng một hành động luôn trông giống nhau và đủ cao để chạm trúng.' },
+  { id: 'textfield', name: 'Ô nhập liệu', code: 'TextField', files: 17, mods: ['Đăng nhập', 'Cá nhân'],
+    spec: ['Cao 48 pt, bo 14 pt, đệm 12 pt', 'Lỗi hiện ngay dưới ô, viền chuyển đỏ', 'Ô mật khẩu có nút hiện / ẩn'],
+    why: 'Thông báo lỗi được đánh dấu để trình đọc màn hình đọc ngay, người không nhìn rõ màu đỏ vẫn biết ô nào sai.' },
+  { id: 'segmented', name: 'Chuyển chế độ xem', code: 'SegmentedControl', files: 6, mods: ['Lịch học', 'Học tập', 'Học phí', 'Bảng tin', 'Thông báo'],
+    spec: ['Cao 36 pt, rãnh đệm 3 pt', 'Bo 14 pt ngoài, 10 pt trong', 'Trình đọc màn hình nhận là thanh tab'],
+    why: 'Một kiểu chuyển chế độ cho cả ứng dụng: học một lần ở Lịch, dùng lại được ở Học tập và Học phí.' },
+  { id: 'chip', name: 'Bộ lọc nhanh', code: 'Chip', files: 4, mods: ['Lịch học', 'Học phí'],
+    spec: ['Cao tối thiểu 36 pt, bo tròn hoàn toàn', 'Có thể kèm số đếm', 'Nới được vùng chạm mà chip không to lên'],
+    why: 'Lọc bằng một chạm thay vì mở màn hình cài đặt; trạng thái đang chọn có cả viền lẫn màu, không chỉ dựa vào màu.' },
+  { id: 'card', name: 'Thẻ nội dung và đầu mục', code: 'Card · SectionHeader', files: 47, mods: ['Trang chủ', 'Lịch học', 'Học tập', 'Điểm danh', 'Học phí', 'Bảng tin', 'Thông báo', 'Cá nhân', 'Hỗ trợ', 'Đăng nhập'],
+    spec: ['3 kiểu thẻ: nổi, phẳng, có viền; bo 18 pt', 'Đầu mục kèm liên kết “Xem tất cả”', 'Liên kết đầu mục cao tối thiểu 44 pt'],
+    why: 'Khung chung cho mọi khối thông tin. Đây là lý do các màn hình khác chức năng vẫn trông cùng một ứng dụng.' },
+  { id: 'icontile', name: 'Ô biểu tượng', code: 'IconTile', files: 13, mods: ['Trang chủ', 'Học phí', 'Bảng tin', 'Cá nhân', 'Hỗ trợ', 'Đăng nhập'],
+    spec: ['Bo góc theo tỉ lệ 32% cạnh ô', 'Cỡ ô tuỳ chỉnh theo chỗ dùng', 'Biểu tượng nét, cùng một bộ cho cả ứng dụng'],
+    why: 'Bo theo tỉ lệ nên ô to hay nhỏ đều giữ cùng một dáng; lưới truy cập nhanh và danh mục hỗ trợ vì thế đồng bộ.' },
+  { id: 'pill', name: 'Nhãn trạng thái', code: 'StatusPill', files: 11, mods: ['Điểm danh', 'Học phí', 'Bảng tin', 'Đăng nhập'],
+    spec: ['5 sắc thái: đạt, cảnh báo, lỗi, thông tin, trung tính', 'Đệm 8 × 2 pt, bo tròn hoàn toàn', 'Chữ màu trạng thái trên nền cùng màu nhạt'],
+    why: 'Cùng một nhãn cho “Chưa thanh toán”, “Có mặt”, “Sắp diễn ra”: sinh viên chỉ cần học một bộ màu trạng thái.', link: ['design.html#giai-phau', 'Xem nhãn trong thẻ buổi học'] },
+  { id: 'sheet', name: 'Bảng trượt', code: 'BottomSheet', files: 20, mods: ['Lịch học', 'Học tập', 'Điểm danh', 'Học phí', 'Đăng nhập'],
+    spec: ['Thanh kéo 4 pt, bo trên 24 pt', 'Mỗi lựa chọn cao tối thiểu 44 pt', 'Nút Đóng có mô tả cho trình đọc màn hình'],
+    why: 'Chọn học kỳ, xem chi tiết buổi học đều mở từ dưới lên, nằm trong tầm ngón cái khi cầm máy một tay.' },
+  { id: 'alert', name: 'Hộp xác nhận và thông báo', code: 'AppAlert', files: 42, mods: ['Toàn ứng dụng'],
+    spec: ['5 sắc thái: lỗi, cảnh báo, thành công, thông tin, thương hiệu', 'Nút cỡ lớn 52 pt', 'Thao tác khó hoàn tác dùng nút đỏ'],
+    why: 'Thay hộp thoại mặc định của hệ điều hành; 42 tệp gọi chung, nên mọi lỗi được báo cùng một giọng và một dáng.' },
+  { id: 'empty', name: 'Trạng thái trống và lỗi', code: 'EmptyState', files: 30, mods: ['Trang chủ', 'Lịch học', 'Học tập', 'Điểm danh', 'Học phí', 'Bảng tin', 'Thông báo', 'Hỗ trợ', 'Đăng nhập'],
+    spec: ['3 sắc thái: trống, lỗi, thành công', 'Ô biểu tượng 64 pt, tiêu đề và lời giải thích', 'Sắc thái lỗi tự có nút Thử lại'],
+    why: 'Không màn hình nào để trống trơn: luôn nói rõ vì sao không có dữ liệu và làm gì tiếp theo.' },
+  { id: 'inline', name: 'Báo lỗi tại chỗ', code: 'InlineErrorNotice', files: 5, mods: ['Trang chủ', 'Học tập', 'Bảng tin', 'Cá nhân', 'Hỗ trợ'],
+    spec: ['Cao tối thiểu 44 pt', 'Nút Thử lại cỡ nhỏ ngay trong dải', 'Nền màu lỗi nhạt, bo 10 pt'],
+    why: 'Khi chỉ một phần dữ liệu lỗi, phần còn lại của màn hình vẫn dùng được thay vì thay cả màn bằng thông báo lỗi.' },
+  { id: 'tabbar', name: 'Thanh điều hướng', code: 'MainTabBar', files: 0, mods: ['5 tab chính'],
+    spec: ['Nhãn chữ 11 pt dưới mỗi biểu tượng', 'Mục đang chọn tô màu thương hiệu', 'Biểu tượng đổi kiểu khi được chọn'],
+    why: 'Nhãn chữ được thêm sau đợt dùng thử: chỉ có biểu tượng thì nhiều người không đoán được tab nào là gì.' },
+];
+document.getElementById('lib').innerHTML = LIB.map((c) => `
+  <article class="lib-item">
+    <div class="lib-shot"><img src="img/comp-${c.id}.jpg?v=1798109854" alt="${esc(c.name)} trong ứng dụng" loading="lazy"></div>
+    <div class="lib-body">
+      <div class="lib-title"><h3>${esc(c.name)}</h3><code>${esc(c.code)}</code></div>
+      <ul>${c.spec.map((s) => `<li>${esc(s)}</li>`).join('')}</ul>
+      <p class="lib-why">${esc(c.why)}</p>
+      <div class="lib-use">${c.files ? `<b>Dùng ở ${c.files} tệp</b>` : '<b>Dùng ở</b>'}${c.mods.map((m) => `<span>${esc(m)}</span>`).join('')}</div>
+      ${c.link ? `<a class="tap" href="${c.link[0]}">${esc(c.link[1])} →</a>` : ''}
+    </div>
+  </article>`).join('');
+</script>
+<script src="site.js?v=1798109854"></script>
+</body>
+</html>
