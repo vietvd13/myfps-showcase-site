@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<link rel="icon" href="brand/app-icon.png?v=1798112136">
+<link rel="icon" href="brand/app-icon.png?v=1798112884">
 <title>Toàn cảnh MyFPS</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="site.css?v=1798112136">
+<link rel="stylesheet" href="site.css?v=1798112884">
 <style>
 /* Layout: trang giới thiệu sản phẩm — mở đầu với bộ ba màn hình, lưới thẻ chức năng, thanh chọn chức năng dính,
    rồi từng chức năng: mô tả + luồng, lưới màn hình. Ưu tiên điện thoại. Token ở site.css (lấy từ src/theme). */
@@ -268,7 +268,7 @@ dialog.viewer::backdrop { background: var(--scrim); backdrop-filter: blur(8px); 
 
 <header class="topnav">
   <div class="container topnav-in">
-    <a class="logo" href="./"><img src="brand/app-icon.png?v=1798112136" alt="" width="30" height="30"><span>MyFPS</span></a>
+    <a class="logo" href="./"><img src="brand/app-icon.png?v=1798112884" alt="" width="30" height="30"><span>MyFPS</span></a>
     <nav class="tabs" aria-label="Trang">
       <a href="./" aria-current="page">Màn hình</a>
       <a href="design.html">Thiết kế</a>
@@ -276,14 +276,14 @@ dialog.viewer::backdrop { background: var(--scrim); backdrop-filter: blur(8px); 
       <a href="store.html">Store</a>
     </nav>
     <span class="spacer"></span>
-    <img class="org" src="brand/logo.png?v=1798112136" alt="FPT Polyschool" width="67" height="26">
+    <img class="org" src="brand/logo.png?v=1798112884" alt="FPT Polyschool" width="67" height="26">
   </div>
 </header>
 
 <section class="hero">
   <div class="container hero-in">
     <div class="hero-copy">
-      <div class="hero-app"><img src="brand/app-icon.png?v=1798112136" alt="" width="56" height="56"><span><b>MyFPS</b>Sinh viên &amp; Phụ huynh FPT Polytechnic School</span></div>
+      <div class="hero-app"><img src="brand/app-icon.png?v=1798112884" alt="" width="56" height="56"><span><b>MyFPS</b>Sinh viên &amp; Phụ huynh FPT Polytechnic School</span></div>
       <h1>Mọi việc học tập, <em>gói gọn trong một ứng dụng.</em></h1>
       <p>Lịch học, điểm danh, kết quả học tập và học phí cho sinh viên, và cho phụ huynh cùng theo dõi. Trang này tổng hợp các màn hình của ứng dụng theo từng vai trò, kèm luồng thao tác và ghi chú.</p>
       <div class="hero-actions">
@@ -294,9 +294,9 @@ dialog.viewer::backdrop { background: var(--scrim); backdrop-filter: blur(8px); 
     </div>
     <div class="stage" id="stage" aria-hidden="true">
       <div class="stage-tilt"><div class="stage-float">
-        <div class="phone p2"><img src="img/grades.jpg?v=1798112136" alt=""></div>
-        <div class="phone p3"><img src="img/finance.jpg?v=1798112136" alt=""></div>
-        <div class="phone p1"><img src="img/schedule-today.jpg?v=1798112136" alt=""></div>
+        <div class="phone p2"><img src="img/grades.jpg?v=1798112884" alt=""></div>
+        <div class="phone p3"><img src="img/finance.jpg?v=1798112884" alt=""></div>
+        <div class="phone p1"><img src="img/schedule-today.jpg?v=1798112884" alt=""></div>
         <div class="ui-card c1"><span class="ui-ic"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10" cy="10" r="7"/><path d="M10 6v4l2.5 2"/></svg></span><span><small>Tiếp theo</small><b>Bắt đầu sau 32 phút</b></span></div>
         <div class="ui-card c2"><span class="ui-time"><b>09:25</b><small>11:25</small></span><span class="ui-main"><b>Thiết kế giao diện</b><small>MOB1014 · P.301</small></span><span class="pill live">Có mặt</span></div>
         <div class="ui-card c3"><small>Điểm TB thang 10</small><b class="big">7.60<i>/10</i></b><span class="bar"><i></i></span></div>
@@ -314,12 +314,12 @@ dialog.viewer::backdrop { background: var(--scrim); backdrop-filter: blur(8px); 
     <div class="arrows"><button type="button" id="rail-prev" aria-label="Ảnh trước"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m12 4-6 6 6 6"/></svg></button><button type="button" id="rail-next" aria-label="Ảnh sau"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m8 4 6 6-6 6"/></svg></button></div>
   </div>
   <div class="container"><div class="rail" id="rail">
-    <a href="#lich-hoc"><img src="img/schedule-today.jpg?v=1798112136" alt="Lịch hôm nay" width="540" height="1200" loading="lazy"></a>
-    <a href="#hoc-tap"><img src="img/grades.jpg?v=1798112136" alt="Bảng điểm" width="540" height="1200" loading="lazy"></a>
-    <a href="#diem-danh"><img src="img/attendance.jpg?v=1798112136" alt="Điểm danh theo môn" width="540" height="1200" loading="lazy"></a>
-    <a href="#hoc-phi"><img src="img/finance.jpg?v=1798112136" alt="Học phí" width="540" height="1200" loading="lazy"></a>
-    <a href="#ph-chon-con"><img src="img/parent-home.jpg?v=1798112136" alt="Trang chủ phụ huynh" width="540" height="1200" loading="lazy"></a>
-    <a href="#bang-tin"><img src="img/news.jpg?v=1798112136" alt="Bảng tin" width="540" height="1200" loading="lazy"></a>
+    <a href="#lich-hoc"><img src="img/schedule-today.jpg?v=1798112884" alt="Lịch hôm nay" width="540" height="1200" loading="lazy"></a>
+    <a href="#hoc-tap"><img src="img/grades.jpg?v=1798112884" alt="Bảng điểm" width="540" height="1200" loading="lazy"></a>
+    <a href="#diem-danh"><img src="img/attendance.jpg?v=1798112884" alt="Điểm danh theo môn" width="540" height="1200" loading="lazy"></a>
+    <a href="#hoc-phi"><img src="img/finance.jpg?v=1798112884" alt="Học phí" width="540" height="1200" loading="lazy"></a>
+    <a href="#ph-chon-con"><img src="img/parent-home.jpg?v=1798112884" alt="Trang chủ phụ huynh" width="540" height="1200" loading="lazy"></a>
+    <a href="#bang-tin"><img src="img/news.jpg?v=1798112884" alt="Bảng tin" width="540" height="1200" loading="lazy"></a>
   </div></div>
 </section>
 
@@ -329,10 +329,10 @@ dialog.viewer::backdrop { background: var(--scrim); backdrop-filter: blur(8px); 
     <p class="section-lede">Ghi lại thao tác thật trên giao diện ứng dụng: chuyển màn, bảng trượt từ dưới lên và phản hồi khi chạm.</p>
   </div></div>
     <div class="clips">
-      <div class="clip"><div class="clip-phone"><video data-src="video/lich.mp4" poster="img/schedule-today.jpg?v=1798112136" muted loop playsinline preload="none" aria-label="Video thao tác lịch học"></video></div><div><b>Lịch học</b><p>Chuyển giữa Hôm nay, Theo tuần, Theo khoảng và mở chi tiết buổi học.</p></div></div>
-      <div class="clip"><div class="clip-phone"><video data-src="video/hoc-tap.mp4" poster="img/grades.jpg?v=1798112136" muted loop playsinline preload="none" aria-label="Video thao tác bảng điểm"></video></div><div><b>Học tập</b><p>Cuộn bảng điểm, sang Lịch sử học và xem đầu điểm của một môn.</p></div></div>
-      <div class="clip"><div class="clip-phone"><video data-src="video/hoc-phi.mp4" poster="img/finance.jpg?v=1798112136" muted loop playsinline preload="none" aria-label="Video thao tác học phí"></video></div><div><b>Học phí</b><p>Ẩn và hiện số dư, xem lịch sử giao dịch và chi tiết một giao dịch.</p></div></div>
-      <div class="clip"><div class="clip-phone"><video data-src="video/bang-tin.mp4" poster="img/news.jpg?v=1798112136" muted loop playsinline preload="none" aria-label="Video thao tác bảng tin"></video></div><div><b>Bảng tin</b><p>Đổi giữa ba nhóm tin và mở một bài viết.</p></div></div>
+      <div class="clip"><div class="clip-phone"><video data-src="video/lich.mp4" poster="img/schedule-today.jpg?v=1798112884" muted loop playsinline preload="none" aria-label="Video thao tác lịch học"></video></div><div><b>Lịch học</b><p>Chuyển giữa Hôm nay, Theo tuần, Theo khoảng và mở chi tiết buổi học.</p></div></div>
+      <div class="clip"><div class="clip-phone"><video data-src="video/hoc-tap.mp4" poster="img/grades.jpg?v=1798112884" muted loop playsinline preload="none" aria-label="Video thao tác bảng điểm"></video></div><div><b>Học tập</b><p>Cuộn bảng điểm, sang Lịch sử học và xem đầu điểm của một môn.</p></div></div>
+      <div class="clip"><div class="clip-phone"><video data-src="video/hoc-phi.mp4" poster="img/finance.jpg?v=1798112884" muted loop playsinline preload="none" aria-label="Video thao tác học phí"></video></div><div><b>Học phí</b><p>Ẩn và hiện số dư, xem lịch sử giao dịch và chi tiết một giao dịch.</p></div></div>
+      <div class="clip"><div class="clip-phone"><video data-src="video/bang-tin.mp4" poster="img/news.jpg?v=1798112884" muted loop playsinline preload="none" aria-label="Video thao tác bảng tin"></video></div><div><b>Bảng tin</b><p>Đổi giữa ba nhóm tin và mở một bài viết.</p></div></div>
     </div>
 </section>
 
@@ -379,9 +379,9 @@ dialog.viewer::backdrop { background: var(--scrim); backdrop-filter: blur(8px); 
 
 <footer class="site-foot">
   <div class="container foot-in">
-    <div class="foot-brand"><img src="brand/app-icon.png?v=1798112136" alt="" width="44" height="44"><div><b>MyFPS</b><span>Sinh viên &amp; Phụ huynh FPT Polytechnic School</span></div></div>
+    <div class="foot-brand"><img src="brand/app-icon.png?v=1798112884" alt="" width="44" height="44"><div><b>MyFPS</b><span>Sinh viên &amp; Phụ huynh FPT Polytechnic School</span></div></div>
     <nav class="foot-nav" aria-label="Các trang"><a href="./" aria-current="page">Màn hình</a><a href="design.html">Thiết kế</a><a href="tokens.html">Design token</a><a href="store.html">Store</a></nav>
-    <img class="foot-org" src="brand/logo.png?v=1798112136" alt="FPT Polyschool" width="90" height="35">
+    <img class="foot-org" src="brand/logo.png?v=1798112884" alt="FPT Polyschool" width="90" height="35">
   </div>
   <div class="container foot-note"><p>Ảnh dựng từ giao diện ứng dụng, dùng dữ liệu minh họa.</p><p>© 2026 FPT Polytechnic School</p></div>
 </footer>
@@ -411,7 +411,7 @@ dialog.viewer::backdrop { background: var(--scrim); backdrop-filter: blur(8px); 
   </div>
 </dialog>
 
-<script src="vendor/mermaid-10.9.1.min.js?v=1798112136"></script>
+<script src="vendor/mermaid-10.9.1.min.js?v=1798112884"></script>
 <script>
 const KIND = { main: 'Màn chính', action: 'Thao tác', loading: 'Đang tải', empty: 'Không có dữ liệu', error: 'Lỗi', dev: 'Sắp ra mắt' };
 const STATUS = { live: 'Đã hoạt động', part: 'Hoạt động một phần' };
@@ -492,6 +492,7 @@ const MODULES = [
       ['schedule-loading', 'Đang tải lịch', 'loading', ''],
       ['schedule-empty', 'Không có lịch', 'empty', ''],
       ['schedule-error', 'Không tải được lịch', 'error', 'Có nút “Thử lại” và mã lỗi.'],
+      ['schedule-error-copied', 'Chép mã lỗi', 'action', 'Chạm dòng mã lỗi để chép thông tin gửi IT; biểu tượng đổi thành dấu tích.'],
     ] },
   { key: 'hoc-tap', role: 'sv', code: 'HT', name: 'Học tập', fn: '7–8', status: 'part',
     desc: 'Gồm ba tab: Tổng hợp (bảng điểm theo khung chương trình), Lịch sử học (từng lượt học kèm đầu điểm) và VHPT (văn hóa phổ thông).',
@@ -642,7 +643,7 @@ const fnText = (m) => (m.fn ? `Chức năng số ${m.fn}` : '');
 
 function render() {
   for (const role of ['sv', 'ph']) $(`#fgrid-${role}`).innerHTML = MODULES.filter((m) => m.role === role).map((m) => `<a class="fcard" href="#${m.key}">
-    <div class="fthumb"><img src="img/${m.cover}.jpg?v=1798112136" alt="" loading="lazy"></div>
+    <div class="fthumb"><img src="img/${m.cover}.jpg?v=1798112884" alt="" loading="lazy"></div>
     <div class="fbody">
       <div class="row"><h3>${esc(m.name)}</h3><span class="pill ${m.status}">${STATUS[m.status]}</span></div>
       <p>${esc(m.desc)}</p>
@@ -660,7 +661,7 @@ function render() {
       ${m.flow ? `<div class="flow"><div class="flow-label">Luồng thao tác</div><div class="flow-body"><div class="flow-src">${esc(m.flow)}</div></div></div>` : ''}
     </div>
     <div class="frames">${m.list.map((s) => `<figure class="frame" data-i="${s.index}" id="${s.code}">
-      <button type="button" class="frame-open" data-i="${s.index}" aria-label="Xem lớn ${s.code}: ${esc(s.title)}"><img src="img/${s.id}.jpg?v=1798112136" alt="${esc(s.title)}" loading="lazy" decoding="async" width="540" height="1200"></button>
+      <button type="button" class="frame-open" data-i="${s.index}" aria-label="Xem lớn ${s.code}: ${esc(s.title)}"><img src="img/${s.id}.jpg?v=1798112884" alt="${esc(s.title)}" loading="lazy" decoding="async" width="540" height="1200"></button>
       <figcaption><div class="t"><b>${esc(s.title)}</b><span class="mono">${s.code}</span></div>${s.kind === 'main' ? '' : `<span class="pill ${s.kind}">${KIND[s.kind]}</span>`}</figcaption>
     </figure>`).join('')}</div>
   </section>`).join('');
@@ -694,7 +695,7 @@ function open(i, writeHash = true) {
   if (viewer.open && $('#v-img').animate && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
     $('#v-img').animate([{ opacity: 0.3, transform: 'scale(.97)' }, { opacity: 1, transform: 'none' }], { duration: 240, easing: 'cubic-bezier(0.16, 1, 0.3, 1)' });
   }
-  $('#v-img').src = `img/${cur.id}.jpg?v=1798112136`;
+  $('#v-img').src = `img/${cur.id}.jpg?v=1798112884`;
   $('#v-img').alt = cur.title;
   $('#v-mod').textContent = `${ROLE[cur.mod.role]} · ${cur.mod.name}`;
   $('#v-code').textContent = cur.code;
@@ -703,7 +704,7 @@ function open(i, writeHash = true) {
   $('#v-note').textContent = cur.note || '';
   $('#v-note').hidden = !cur.note;
   $('#v-count').textContent = `${list.indexOf(cur) + 1}/${list.length} trong ${cur.mod.name}`;
-  $('#v-thumbs').innerHTML = list.map((s) => `<button data-i="${s.index}" aria-label="${s.code}" aria-current="${s === cur}"><img src="img/${s.id}.jpg?v=1798112136" alt=""></button>`).join('');
+  $('#v-thumbs').innerHTML = list.map((s) => `<button data-i="${s.index}" aria-label="${s.code}" aria-current="${s === cur}"><img src="img/${s.id}.jpg?v=1798112884" alt=""></button>`).join('');
   $('#v-thumbs [aria-current="true"]')?.scrollIntoView({ block: 'nearest', inline: 'center' });
   $('#v-copy').textContent = 'Sao chép đường dẫn';
   if (!viewer.open) { viewer.showModal(); document.documentElement.style.overflow = 'hidden'; }
@@ -832,4 +833,4 @@ if (window.mermaid) {
   }, { passive: true });
 })();
 </script>
-<script src="site.js?v=1798112136"></script>
+<script src="site.js?v=1798112884"></script>
